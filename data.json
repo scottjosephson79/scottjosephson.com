@@ -1,5 +1,6 @@
 {
-  "name": "scott josephson",
+  "name": "Scott Josephson",
+  "tagline": "Listening & reading.",
   "domain": "scottjosephson.com",
   "updated": "December 2026",
   "listening": {
@@ -8,37 +9,57 @@
     "items": [
       {
         "title": "you seem pretty sad for a girl so in love",
-        "artist": "Olivia Rodrigo"
+        "artist": "Olivia Rodrigo",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/600x600bb.jpg"
       },
       {
         "title": "Turnstiles (50th Anniversary Edition)",
-        "artist": "Billy Joel"
+        "artist": "Billy Joel",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/dc/67/b0dc6744-98a6-e39d-57db-6c7ac7972876/196874806500.jpg/600x600bb.jpg"
       },
       {
-        "title": "Live Trax Vol. 52",
-        "artist": "Dave Matthews Band"
+        "title": "Live Trax Vol. 52: Darling's Waterfront Pavilion",
+        "artist": "Dave Matthews Band",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/48/88/84488807-8c67-4875-4851-7aead747cac8/183.jpg/600x600bb.jpg"
       }
     ]
   },
   "reading": {
     "current": [
       {
-        "title": "Rock",
-        "author": "Chuck Klosterman"
+        "title": "Rock*",
+        "author": "Chuck Klosterman",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/44/d8/24/44d82457-2e2f-92fc-aa4e-c46fa2de5cbc/9780306838019.jpg/600x600bb.jpg"
       },
       {
         "title": "Hyperadaptive",
-        "author": "Melissa M. Reeve"
+        "author": "Melissa M. Reeve",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/0c/d7/08/0cd708af-0b74-d981-c67c-57ef55c2b269/9781966280279.jpg/600x600bb.jpg"
       },
       {
         "title": "When I Was Your Age",
-        "author": "Kenan Thompson"
+        "author": "Kenan Thompson",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/e5/75/e5/e575e539-15f1-11ff-09c3-62f80180de8a/9780063348080.jpg/600x600bb.jpg"
       }
     ],
     "recent": [
       {
-        "title": "Dungeon Crawler Carl (Books 4–6)",
-        "author": "Matt Dinniman"
+        "title": "The Gate of the Feral Gods",
+        "series": "Dungeon Crawler Carl · Book 4",
+        "author": "Matt Dinniman",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a4/af/ed/a4afedcd-467f-b0d4-9c32-8c22695b76f9/1065721803.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "The Butcher's Masquerade",
+        "series": "Dungeon Crawler Carl · Book 5",
+        "author": "Matt Dinniman",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/3b/52/38/3b52384d-5186-bfdb-30ce-3dc89d0276a3/1065721811.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "The Eye of the Bedlam Bride",
+        "series": "Dungeon Crawler Carl · Book 6",
+        "author": "Matt Dinniman",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/41/97/82/41978223-87fe-22d5-b4a2-cac45ad23d17/1070104391.jpg/600x600bb.jpg"
       }
     ]
   }

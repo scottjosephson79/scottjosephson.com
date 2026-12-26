@@ -8,20 +8,26 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #fafaf8;
-      --fg: #181816;
-      --muted: #767670;
-      --rule: #e4e4de;
-      --link-underline: #c6c6be;
+      --bg: #f7f6f2;
+      --surface: #efede6;
+      --fg: #151513;
+      --muted: #6c6b65;
+      --rule: #e4e2da;
+      --ring: rgba(0, 0, 0, 0.08);
+      --shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
+      --shadow-hover: 0 18px 38px -12px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111110;
-        --fg: #ecece8;
-        --muted: #84847c;
-        --rule: #262623;
-        --link-underline: #45453f;
+        --bg: #0f0f0e;
+        --surface: #1b1b19;
+        --fg: #f1f0ea;
+        --muted: #8e8d84;
+        --rule: #242420;
+        --ring: rgba(255, 255, 255, 0.1);
+        --shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+        --shadow-hover: 0 20px 42px -10px rgba(0, 0, 0, 0.85);
       }
     }
 
@@ -29,49 +35,83 @@
       box-sizing: border-box;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
+      margin: 0;
       background: var(--bg);
       color: var(--fg);
-      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      font-size: 14.5px;
-      line-height: 1.75;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding: 4.5rem 1.5rem 5rem;
+      padding: 4rem 1.5rem 5rem;
     }
 
     main {
       width: 100%;
-      max-width: 36rem;
+      max-width: 54rem;
       margin: 0 auto;
     }
 
     header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1.75rem;
       margin-bottom: 3rem;
+      border-bottom: 1px solid var(--rule);
     }
 
     h1 {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-size: 1.5rem;
+      font-weight: 650;
+      letter-spacing: -0.025em;
       margin: 0;
     }
 
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--fg);
+    }
+
     section {
-      margin-bottom: 2.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
     }
 
     h2 {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 0.85rem;
+      margin: 0;
     }
 
     h2 .note {
@@ -82,87 +122,285 @@
     }
 
     h3 {
-      font-size: 12.5px;
-      font-weight: 400;
+      font-size: 0.9rem;
+      font-weight: 500;
       color: var(--muted);
-      margin: 1.25rem 0 0.45rem;
+      margin: 2.5rem 0 1.15rem;
     }
 
     section > h3:first-of-type {
       margin-top: 0;
     }
 
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem 1.75rem;
     }
 
-    li {
-      margin: 0 0 0.45rem;
+    .card {
+      display: flex;
+      flex-direction: column;
     }
 
-    .sep,
-    .secondary {
+    .card-link {
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover .cover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .cover.album {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+    }
+
+    .cover.book {
+      aspect-ratio: 2 / 3;
+      border-radius: 4px 8px 8px 4px;
+    }
+
+    /* Subtle physical book spine highlight */
+    .cover.book::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.04) 3.5%,
+        rgba(0, 0, 0, 0.14) 5.5%,
+        rgba(0, 0, 0, 0) 9%
+      );
+      pointer-events: none;
+    }
+
+    .cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 1.25rem;
+      display: flex;
+      align-items: flex-end;
+      font-weight: 600;
+      font-size: 0.95rem;
       color: var(--muted);
     }
 
-    a {
+    .meta {
+      margin-top: 0.85rem;
+    }
+
+    .series {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
       color: var(--fg);
-      text-decoration: underline;
-      text-decoration-color: var(--link-underline);
-      text-underline-offset: 3px;
     }
 
-    a:hover {
-      text-decoration-color: var(--fg);
-    }
-
-    hr {
-      border: 0;
-      border-top: 1px solid var(--rule);
-      margin: 3rem 0 1.25rem;
-      width: 2.5rem;
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
     }
 
     footer {
-      font-size: 12.5px;
+      margin-top: 4.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
       color: var(--muted);
-      opacity: 0.8;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 2.5rem 1.25rem 3.5rem;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 1.15rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 0.9rem;
+      }
+
+      .title {
+        font-size: 0.88rem;
+      }
+
+      .subtitle {
+        font-size: 0.8rem;
+      }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>scott josephson</h1>
+      <h1>Scott Josephson</h1>
+      <nav aria-label="Sections">
+        <a href="#listening">Listening</a>
+        <a href="#reading">Reading</a>
+      </nav>
     </header>
 
-    <section aria-labelledby="listening">
-      <h2 id="listening">Listening</h2>
-      <ul>
-        <li><span class="primary">you seem pretty sad for a girl so in love</span> <span class="sep">&mdash;</span> <span class="secondary">Olivia Rodrigo</span></li>
-        <li><span class="primary">Turnstiles (50th Anniversary Edition)</span> <span class="sep">&mdash;</span> <span class="secondary">Billy Joel</span></li>
-        <li><span class="primary">Live Trax Vol. 52</span> <span class="sep">&mdash;</span> <span class="secondary">Dave Matthews Band</span></li>
-      </ul>
+    <section id="listening" aria-labelledby="listening-heading">
+      <div class="section-head">
+        <h2 id="listening-heading">Listening</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="cover album">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/600x600bb.jpg" alt="you seem pretty sad for a girl so in love by Olivia Rodrigo" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            
+            <div class="title">you seem pretty sad for a girl so in love</div>
+            <div class="subtitle">Olivia Rodrigo</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover album">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/dc/67/b0dc6744-98a6-e39d-57db-6c7ac7972876/196874806500.jpg/600x600bb.jpg" alt="Turnstiles (50th Anniversary Edition) by Billy Joel" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            
+            <div class="title">Turnstiles (50th Anniversary Edition)</div>
+            <div class="subtitle">Billy Joel</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover album">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/48/88/84488807-8c67-4875-4851-7aead747cac8/183.jpg/600x600bb.jpg" alt="Live Trax Vol. 52: Darling's Waterfront Pavilion by Dave Matthews Band" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            
+            <div class="title">Live Trax Vol. 52: Darling's Waterfront Pavilion</div>
+            <div class="subtitle">Dave Matthews Band</div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section aria-labelledby="reading">
-      <h2 id="reading">Reading</h2>
+    <section id="reading" aria-labelledby="reading-heading">
+      <div class="section-head">
+        <h2 id="reading-heading">Reading</h2>
+      </div>
+
       <h3>Currently reading</h3>
-      <ul>
-        <li><span class="primary">Rock</span> <span class="sep">&mdash;</span> <span class="secondary">Chuck Klosterman</span></li>
-        <li><span class="primary">Hyperadaptive</span> <span class="sep">&mdash;</span> <span class="secondary">Melissa M. Reeve</span></li>
-        <li><span class="primary">When I Was Your Age</span> <span class="sep">&mdash;</span> <span class="secondary">Kenan Thompson</span></li>
-      </ul>
+      <div class="grid">
+        <article class="card">
+          <div class="cover book">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/44/d8/24/44d82457-2e2f-92fc-aa4e-c46fa2de5cbc/9780306838019.jpg/600x600bb.jpg" alt="Rock* by Chuck Klosterman" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            
+            <div class="title">Rock*</div>
+            <div class="subtitle">Chuck Klosterman</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover book">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/0c/d7/08/0cd708af-0b74-d981-c67c-57ef55c2b269/9781966280279.jpg/600x600bb.jpg" alt="Hyperadaptive by Melissa M. Reeve" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            
+            <div class="title">Hyperadaptive</div>
+            <div class="subtitle">Melissa M. Reeve</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover book">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/e5/75/e5/e575e539-15f1-11ff-09c3-62f80180de8a/9780063348080.jpg/600x600bb.jpg" alt="When I Was Your Age by Kenan Thompson" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            
+            <div class="title">When I Was Your Age</div>
+            <div class="subtitle">Kenan Thompson</div>
+          </div>
+        </article>
+      </div>
+
       <h3>Recently finished</h3>
-      <ul>
-        <li><span class="primary">Dungeon Crawler Carl (Books 4–6)</span> <span class="sep">&mdash;</span> <span class="secondary">Matt Dinniman</span></li>
-      </ul>
+      <div class="grid">
+        <article class="card">
+          <div class="cover book">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a4/af/ed/a4afedcd-467f-b0d4-9c32-8c22695b76f9/1065721803.jpg/600x600bb.jpg" alt="The Gate of the Feral Gods by Matt Dinniman" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            <div class="series">Dungeon Crawler Carl · Book 4</div>
+            <div class="title">The Gate of the Feral Gods</div>
+            <div class="subtitle">Matt Dinniman</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover book">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/3b/52/38/3b52384d-5186-bfdb-30ce-3dc89d0276a3/1065721811.jpg/600x600bb.jpg" alt="The Butcher's Masquerade by Matt Dinniman" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            <div class="series">Dungeon Crawler Carl · Book 5</div>
+            <div class="title">The Butcher's Masquerade</div>
+            <div class="subtitle">Matt Dinniman</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover book">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/41/97/82/41978223-87fe-22d5-b4a2-cac45ad23d17/1070104391.jpg/600x600bb.jpg" alt="The Eye of the Bedlam Bride by Matt Dinniman" loading="lazy" decoding="async">
+          </div>
+          <div class="meta">
+            <div class="series">Dungeon Crawler Carl · Book 6</div>
+            <div class="title">The Eye of the Bedlam Bride</div>
+            <div class="subtitle">Matt Dinniman</div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <hr>
-    <footer>scottjosephson.com &middot; updated December 2026</footer>
+    <footer>
+      <span>scottjosephson.com</span>
+      <span>updated December 2026</span>
+    </footer>
   </main>
 </body>
 </html>

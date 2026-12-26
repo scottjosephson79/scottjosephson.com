@@ -6,7 +6,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const user = process.env.LASTFM_USER;
 const apiKey = process.env.LASTFM_API_KEY;
 const period = process.env.LASTFM_PERIOD || "3month"; // 7day, 1month, 3month, 6month, 12month, overall
-const limit = Number(process.env.LASTFM_LIMIT || 5);
+const limit = Number(process.env.LASTFM_LIMIT || 6);
 
 if (!user || !apiKey) {
   console.log("LASTFM_USER or LASTFM_API_KEY not set — skipping Last.fm refresh.");
@@ -34,6 +34,19 @@ if (!albums.length) {
   process.exit(0);
 }
 
+async function lookupItunesCover(title, artist) {
+  try {
+    const q = encodeURIComponent(`${title} ${artist}`);
+    const r = await fetch(`https://itunes.apple.com/search?term=${q}&entity=album&limit=1`);
+    if (!r.ok) return "";
+    const j = await r.json();
+    const art = j.results?.[0]?.artworkUrl100 || "";
+    return art ? art.replace("100x100bb", "600x600bb") : "";
+  } catch {
+    return "";
+  }
+}
+
 const periodNotes = {
   "7day": "past 7 days",
   "1month": "past 30 days",
@@ -43,16 +56,22 @@ const periodNotes = {
   overall: "all time",
 };
 
+const items = [];
+for (const album of albums) {
+  const title = album.name;
+  const artist = album.artist?.name || "";
+  const lfmImg = (album.image || []).find((i) => i.size === "extralarge")?.["#text"] || "";
+  const cover = (await lookupItunesCover(title, artist)) || lfmImg;
+  items.push({ title, artist, cover });
+}
+
 const dataPath = resolve(root, "data.json");
 const data = JSON.parse(readFileSync(dataPath, "utf8"));
 
 data.listening = {
   label: "Listening",
   note: periodNotes[period] || "",
-  items: albums.map((album) => ({
-    title: album.name,
-    artist: album.artist?.name || "",
-  })),
+  items,
 };
 
 data.updated = new Intl.DateTimeFormat("en-US", {
@@ -61,4 +80,4 @@ data.updated = new Intl.DateTimeFormat("en-US", {
 }).format(new Date());
 
 writeFileSync(dataPath, JSON.stringify(data, null, 2) + "\n", "utf8");
-console.log(`Updated listening with ${albums.length} albums from Last.fm (${period}).`);
+console.log(`Updated listening with ${items.length} albums from Last.fm (${period}).`);
