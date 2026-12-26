@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scott Josephson</title>
+  <meta name="description" content="Scott Josephson — listening and reading.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafaf8;
+      --fg: #181816;
+      --muted: #767670;
+      --rule: #e4e4de;
+      --link-underline: #c6c6be;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --fg: #ecece8;
+        --muted: #84847c;
+        --rule: #262623;
+        --link-underline: #45453f;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding: 4.5rem 1.5rem 5rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 36rem;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+    }
+
+    h2 .note {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      opacity: 0.85;
+    }
+
+    h3 {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin: 1.25rem 0 0.45rem;
+    }
+
+    section > h3:first-of-type {
+      margin-top: 0;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      margin: 0 0 0.45rem;
+    }
+
+    .sep,
+    .secondary {
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-decoration-color: var(--link-underline);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration-color: var(--fg);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 3rem 0 1.25rem;
+      width: 2.5rem;
+    }
+
+    footer {
+      font-size: 12.5px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>scott josephson</h1>
+    </header>
+
+    <section aria-labelledby="listening">
+      <h2 id="listening">Listening</h2>
+      <ul>
+        <li><span class="primary">you seem pretty sad for a girl so in love</span> <span class="sep">&mdash;</span> <span class="secondary">Olivia Rodrigo</span></li>
+        <li><span class="primary">Turnstiles (50th Anniversary Edition)</span> <span class="sep">&mdash;</span> <span class="secondary">Billy Joel</span></li>
+        <li><span class="primary">Live Trax Vol. 52</span> <span class="sep">&mdash;</span> <span class="secondary">Dave Matthews Band</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="reading">
+      <h2 id="reading">Reading</h2>
+      <h3>Currently reading</h3>
+      <ul>
+        <li><span class="primary">Rock</span> <span class="sep">&mdash;</span> <span class="secondary">Chuck Klosterman</span></li>
+        <li><span class="primary">Hyperadaptive</span> <span class="sep">&mdash;</span> <span class="secondary">Melissa M. Reeve</span></li>
+        <li><span class="primary">When I Was Your Age</span> <span class="sep">&mdash;</span> <span class="secondary">Kenan Thompson</span></li>
+      </ul>
+      <h3>Recently finished</h3>
+      <ul>
+        <li><span class="primary">Dungeon Crawler Carl (Books 4–6)</span> <span class="sep">&mdash;</span> <span class="secondary">Matt Dinniman</span></li>
+      </ul>
+    </section>
+
+    <hr>
+    <footer>scottjosephson.com &middot; updated December 2026</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "scott josephson",
+  "domain": "scottjosephson.com",
+  "updated": "December 2026",
+  "listening": {
+    "label": "Listening",
+    "note": "",
+    "items": [
+      {
+        "title": "you seem pretty sad for a girl so in love",
+        "artist": "Olivia Rodrigo"
+      },
+      {
+        "title": "Turnstiles (50th Anniversary Edition)",
+        "artist": "Billy Joel"
+      },
+      {
+        "title": "Live Trax Vol. 52",
+        "artist": "Dave Matthews Band"
+      }
+    ]
+  },
+  "reading": {
+    "current": [
+      {
+        "title": "Rock",
+        "author": "Chuck Klosterman"
+      },
+      {
+        "title": "Hyperadaptive",
+        "author": "Melissa M. Reeve"
+      },
+      {
+        "title": "When I Was Your Age",
+        "author": "Kenan Thompson"
+      }
+    ],
+    "recent": [
+      {
+        "title": "Dungeon Crawler Carl (Books 4–6)",
+        "author": "Matt Dinniman"
+      }
+    ]
+  }
+}
