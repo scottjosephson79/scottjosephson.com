@@ -141,7 +141,7 @@ const html = `<!DOCTYPE html>
 
     main {
       width: 100%;
-      max-width: 54rem;
+      max-width: 48rem;
       margin: 0 auto;
     }
 
@@ -151,13 +151,13 @@ const html = `<!DOCTYPE html>
       align-items: baseline;
       justify-content: space-between;
       gap: 0.75rem 1.5rem;
-      padding-bottom: 1.75rem;
-      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.75rem;
       border-bottom: 1px solid var(--rule);
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 650;
       letter-spacing: -0.025em;
       margin: 0;
@@ -183,14 +183,14 @@ const html = `<!DOCTYPE html>
     }
 
     section {
-      margin-bottom: 4rem;
+      margin-bottom: 3.5rem;
     }
 
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     h2 {
@@ -211,10 +211,10 @@ const html = `<!DOCTYPE html>
     }
 
     h3 {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--muted);
-      margin: 2.5rem 0 1.15rem;
+      margin: 2rem 0 1rem;
     }
 
     section > h3:first-of-type {
@@ -223,8 +223,15 @@ const html = `<!DOCTYPE html>
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem 1.75rem;
+      gap: 1.6rem 1.35rem;
+    }
+
+    .grid-albums {
+      grid-template-columns: repeat(auto-fill, minmax(148px, 168px));
+    }
+
+    .grid-books {
+      grid-template-columns: repeat(auto-fill, minmax(124px, 142px));
     }
 
     .card {
@@ -251,18 +258,18 @@ const html = `<!DOCTYPE html>
     }
 
     .card:hover .cover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
     }
 
     .cover.album {
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
+      border-radius: 8px;
     }
 
     .cover.book {
       aspect-ratio: 2 / 3;
-      border-radius: 4px 8px 8px 4px;
+      border-radius: 3px 7px 7px 3px;
     }
 
     /* Subtle physical book spine highlight */
@@ -290,28 +297,28 @@ const html = `<!DOCTYPE html>
     .cover-fallback {
       width: 100%;
       height: 100%;
-      padding: 1.25rem;
+      padding: 1rem;
       display: flex;
       align-items: flex-end;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
     .meta {
-      margin-top: 0.85rem;
+      margin-top: 0.7rem;
     }
 
     .series {
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      letter-spacing: 0.03em;
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
       color: var(--muted);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.18rem;
     }
 
     .title {
-      font-size: 0.95rem;
+      font-size: 0.86rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.35;
@@ -319,13 +326,13 @@ const html = `<!DOCTYPE html>
     }
 
     .subtitle {
-      font-size: 0.85rem;
+      font-size: 0.79rem;
       color: var(--muted);
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
     }
 
     footer {
-      margin-top: 4.5rem;
+      margin-top: 4rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--rule);
       display: flex;
@@ -337,29 +344,15 @@ const html = `<!DOCTYPE html>
       color: var(--muted);
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 560px) {
       body {
         padding: 2.5rem 1.25rem 3.5rem;
       }
 
-      .grid {
+      .grid-albums,
+      .grid-books {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem 1.15rem;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem 0.9rem;
-      }
-
-      .title {
-        font-size: 0.88rem;
-      }
-
-      .subtitle {
-        font-size: 0.8rem;
+        gap: 1.35rem 1rem;
       }
     }
   </style>
@@ -378,7 +371,7 @@ const html = `<!DOCTYPE html>
       <div class="section-head">
         <h2 id="listening-heading">${esc(data.listening?.label || "Listening")}${listeningNote}</h2>
       </div>
-      <div class="grid">
+      <div class="grid grid-albums">
 ${listeningCards}
       </div>
     </section>
@@ -389,12 +382,12 @@ ${listeningCards}
       </div>
 
       <h3>Currently reading</h3>
-      <div class="grid">
+      <div class="grid grid-books">
 ${currentBookCards}
       </div>
 
       <h3>Recently finished</h3>
-      <div class="grid">
+      <div class="grid grid-books">
 ${recentBookCards}
       </div>
     </section>
