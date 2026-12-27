@@ -55,7 +55,10 @@ const primaryQuery = `
           title
           slug
           image { url }
-          contributions { author { name } }
+          contributions {
+            contribution
+            author { name }
+          }
           book_series {
             position
             series { name }
@@ -64,10 +67,11 @@ const primaryQuery = `
       }
       recentlyRead: user_books(
         where: { status_id: { _eq: 3 } }
-        order_by: { updated_at: desc }
-        limit: 25
+        order_by: { last_read_date: desc_nulls_last, updated_at: desc }
+        limit: 50
       ) {
         updated_at
+        last_read_date
         user_book_reads(order_by: { finished_at: desc_nulls_last }, limit: 1) {
           finished_at
         }
@@ -75,7 +79,10 @@ const primaryQuery = `
           title
           slug
           image { url }
-          contributions { author { name } }
+          contributions {
+            contribution
+            author { name }
+          }
           book_series {
             position
             series { name }
@@ -110,9 +117,12 @@ const fallbackQuery = `
       recentlyRead: user_books(
         where: { status_id: { _eq: 3 } }
         order_by: { updated_at: desc }
-        limit: 25
+        limit: 250
       ) {
         updated_at
+        user_book_reads(order_by: { finished_at: desc_nulls_last }, limit: 1) {
+          finished_at
+        }
         book {
           title
           slug
@@ -159,11 +169,14 @@ async function formatBook(ub) {
   const b = ub.book;
   if (!b?.title) return null;
 
-  const author = (b.contributions || [])
+  const contribs = b.contributions || [];
+  const primaryAuthors = contribs.filter(
+    (c) => !c.contribution || c.contribution.toLowerCase() === "author"
+  );
+  const authorList = (primaryAuthors.length ? primaryAuthors : contribs)
     .map((c) => c.author?.name)
-    .filter(Boolean)
-    .slice(0, 2)
-    .join(", ");
+    .filter(Boolean);
+  const author = [...new Set(authorList)].slice(0, 2).join(", ");
 
   const firstSeries = (b.book_series || []).find((bs) => bs.series?.name);
   let series = "";
@@ -186,8 +199,8 @@ async function formatBook(ub) {
 
 const currentRaw = me.currentlyReading || [];
 const recentRaw = [...(me.recentlyRead || [])].sort((a, b) => {
-  const da = a.user_book_reads?.[0]?.finished_at || a.updated_at || "";
-  const db = b.user_book_reads?.[0]?.finished_at || b.updated_at || "";
+  const da = a.user_book_reads?.[0]?.finished_at || a.last_read_date || a.updated_at || "";
+  const db = b.user_book_reads?.[0]?.finished_at || b.last_read_date || b.updated_at || "";
   return db.localeCompare(da);
 });
 
