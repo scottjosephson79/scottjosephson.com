@@ -112,11 +112,11 @@
         "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453054709&tid=19&where=1998"
       },
       {
-        "date": "2003-09-08",
-        "venue": "Tweeter Center for the Performing Arts",
-        "location": "Mansfield, MA",
+        "date": "2003-09-06",
+        "venue": "Tweeter Center at the Waterfront",
+        "location": "Camden, NJ",
         "opener": "North Mississippi Allstars",
-        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056010&tid=72&where=2003"
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056009&tid=72&where=2003"
       },
       {
         "date": "2004-07-17",
@@ -200,6 +200,31 @@
         "venue": "Nikon at Jones Beach Theater",
         "location": "Wantagh, NY",
         "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453060218&tid=128&where=2015"
+      },
+      {
+        "date": "2016-06-21",
+        "venue": "Nikon at Jones Beach Theater",
+        "location": "Wantagh, NY",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453065410&tid=2154&where=2016"
+      },
+      {
+        "date": "2017-06-06",
+        "venue": "Northwell Health at Jones Beach Theater",
+        "location": "Wantagh, NY",
+        "note": "Dave Matthews & Tim Reynolds",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453071417&tid=5154&where=2017"
+      },
+      {
+        "date": "2018-07-17",
+        "venue": "Northwell Health at Jones Beach Theater",
+        "location": "Wantagh, NY",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453079505&tid=6156&where=2018"
+      },
+      {
+        "date": "2023-11-17",
+        "venue": "Madison Square Garden",
+        "location": "New York, NY",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453091070&tid=8178&where=2023"
       }
     ],
     "other": []
