@@ -440,10 +440,13 @@ const renderCard = ({ title, subtitle, series, cover, url }, kind, eager = false
           </div>`;
 
   if (url) {
-    const isSpotify = url.includes("open.spotify.com");
-    const targetAttrs = isSpotify ? "" : ' target="_blank" rel="noopener noreferrer"';
+    let href = url;
+    if (kind === "album" && url.includes("open.spotify.com/album/")) {
+      const id = (url.split("/album/")[1] || "").split(/[?#]/)[0];
+      if (id) href = `https://album.link/s/${id}`;
+    }
     return `        <article class="card">
-          <a class="card-link" href="${esc(url)}"${targetAttrs}>${inner}
+          <a class="card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}
           </a>
         </article>`;
   }
@@ -650,18 +653,6 @@ ${currentBookCards}
 ${recentBookCards}
       </div>
     </section>
-
-    <script>
-      if (/Android/i.test(navigator.userAgent)) {
-        for (const a of document.querySelectorAll('a[href^="https://open.spotify.com/album/"]')) {
-          const id = (a.href.split("/album/")[1] || "").split(/[?#]/)[0];
-          if (id) {
-            const fallback = encodeURIComponent(a.href);
-            a.href = "intent://open.spotify.com/album/" + id + "#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=" + fallback + ";end";
-          }
-        }
-      }
-    </script>
 `;
 
 const homeHtml = renderPage({
