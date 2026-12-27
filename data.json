@@ -221,10 +221,23 @@
         "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453079505&tid=6156&where=2018"
       },
       {
+        "date": "2019-07-18",
+        "venue": "Northwell Health at Jones Beach Theater",
+        "location": "Wantagh, NY",
+        "note": "Rescheduled from Jul 17 due to severe storms",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453089605&tid=7160&where=2019"
+      },
+      {
         "date": "2023-11-17",
         "venue": "Madison Square Garden",
         "location": "New York, NY",
         "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453091070&tid=8178&where=2023"
+      },
+      {
+        "date": "2024-11-22",
+        "venue": "Madison Square Garden",
+        "location": "New York, NY",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453092246&tid=8184&where=2024"
       }
     ],
     "other": []
