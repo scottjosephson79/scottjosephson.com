@@ -28,13 +28,13 @@
       {
         "title": "The Age Of Aquarius",
         "artist": "The 5th Dimension",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3",
         "url": "https://open.spotify.com/album/1kVipwgtVNAaHM7Py341Ch"
       },
       {
         "title": "No Need To Argue (30th Anniversary / Super Deluxe Edition)",
         "artist": "The Cranberries",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02065521456fc12b339e89c5bf",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02065521456fc12b339e89c5bf",
         "url": "https://open.spotify.com/album/5VJ5kSs6Pct7Wh9cPQyJeC"
       },
       {
@@ -46,7 +46,7 @@
       {
         "title": "All Things Must Pass (2014 Remaster)",
         "artist": "George Harrison",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026c6610322fc60bfb41481273",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026c6610322fc60bfb41481273",
         "url": "https://open.spotify.com/album/7j7lsExGJtBHLgDYzjclwk"
       },
       {
@@ -74,38 +74,38 @@
       {
         "title": "This Inevitable Ruin",
         "series": "Dungeon Crawler Carl · Book 7",
-        "author": "Erik Wilson, Matt Dinniman",
+        "author": "Matt Dinniman",
         "cover": "https://assets.hardcover.app/edition/32042174/54ee7e48-38e1-4303-824a-7da6156f5bfe.png",
         "url": "https://hardcover.app/books/this-inevitable-ruin"
       }
     ],
     "recent": [
       {
-        "title": "The Call Of Earth",
-        "series": "Homecoming Saga · Book 2",
-        "author": "Orson Scott Card",
-        "cover": "https://assets.hardcover.app/edition/20263054/a344d59d2235a4a7dc5d3e270830fe6367bdb757.jpeg",
-        "url": "https://hardcover.app/books/the-call-of-earth-1993"
+        "title": "Rock*: A Mainstream Alternative History of Alternative Mainstream Music",
+        "author": "Chuck Klosterman",
+        "cover": "https://assets.hardcover.app/external_data/4267219/45e78f7f0a1503ebc40b21cc5fe1593573b6d18a.jpeg",
+        "url": "https://hardcover.app/books/rock-a-mainstream-alternative-history-of-alternative-mainstream-music"
       },
       {
-        "title": "American Conspiracies: Lies, Lies, and More Dirty Lies that the Government Tells Us",
-        "author": "Jesse Ventura, Dick Russell",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/6f/77/8e/6f778ea6-a1c0-0ce9-c441-813175d94df9/9781626367340.jpg/600x600bb.jpg",
-        "url": "https://hardcover.app/books/american-conspiracies"
+        "title": "The Eye of the Bedlam Bride",
+        "series": "Dungeon Crawler Carl · Book 6",
+        "author": "Matt Dinniman",
+        "cover": "https://assets.hardcover.app/editions/30829594/3f43c2b5-94bd-4d1b-9e64-35daa4e94b42.jpg",
+        "url": "https://hardcover.app/books/the-eye-of-the-bedlam-bride"
       },
       {
-        "title": "Specter of the Past",
-        "series": "Star Wars: The Hand of Thrawn Duology · Book 1",
-        "author": "Ralf Schmitz, Timothy Zahn",
-        "cover": "https://assets.hardcover.app/edition/28533788/1f40afc57a6f174aa0048f6f0f421f1fe716d61c.jpeg",
-        "url": "https://hardcover.app/books/specter-of-the-past"
+        "title": "The Butcher's Masquerade",
+        "series": "Dungeon Crawler Carl · Book 5",
+        "author": "Matt Dinniman",
+        "cover": "https://assets.hardcover.app/editions/32004303/0e11e113-fd6c-4363-9a68-da8999b886f5.jpeg",
+        "url": "https://hardcover.app/books/the-butchers-masquerade"
       },
       {
-        "title": "Ender's Game",
-        "series": "Ender's Saga · Book 1",
-        "author": "Orson Scott Card",
-        "cover": "https://assets.hardcover.app/external_data/61075411/dd7e2678859a7230551382016b03219be682e693.jpeg",
-        "url": "https://hardcover.app/books/enders-game"
+        "title": "The Gate of the Feral Gods",
+        "series": "Dungeon Crawler Carl · Book 4",
+        "author": "Matt Dinniman",
+        "cover": "https://assets.hardcover.app/edition/31943704/04d5cb18-1725-4b03-9303-b6e9ee14942d.jpg",
+        "url": "https://hardcover.app/books/the-gate-of-the-feral-gods"
       }
     ]
   },
