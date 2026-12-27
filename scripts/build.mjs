@@ -1329,6 +1329,13 @@ const showsStyles = `
       margin-top: 0.15rem;
     }
 
+    .venue-years {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
     .bar-track {
       height: 5px;
       background: var(--surface);
@@ -1570,12 +1577,14 @@ const venueRowsHtml = venueStats
     if (aliasList.length) {
       subBits.push(`also billed as ${aliasList.join(", ")}`);
     }
+    const yearsStr = [...v.years].sort().join(", ");
     return `        <button type="button" class="venue-row" data-venue="${esc(v.name)}" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">${esc(v.name)}</span>
             <span class="venue-count">${v.count} ${v.count === 1 ? "show" : "shows"}</span>
           </div>
           <div class="venue-sub">${esc(subBits.join(" · "))}</div>
+          <div class="venue-years">${esc(yearsStr)}</div>
           <div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div>
         </button>`;
   })
