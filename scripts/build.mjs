@@ -440,13 +440,10 @@ const renderCard = ({ title, subtitle, series, cover, url }, kind, eager = false
           </div>`;
 
   if (url) {
-    let href = url;
-    if (kind === "album" && url.includes("open.spotify.com/album/")) {
-      const id = (url.split("/album/")[1] || "").split(/[?#]/)[0];
-      if (id) href = `https://album.link/s/${id}`;
-    }
+    const isSpotify = url.includes("open.spotify.com");
+    const targetAttrs = isSpotify ? "" : ' target="_blank" rel="noopener noreferrer"';
     return `        <article class="card">
-          <a class="card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}
+          <a class="card-link" href="${esc(url)}"${targetAttrs}>${inner}
           </a>
         </article>`;
   }
