@@ -366,6 +366,7 @@ const renderPage = ({ title, description, active, extraStyles, body }) => `<!DOC
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>${sharedStyles}${extraStyles}
   </style>
 </head>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .disc { fill: #181816; stroke: none; }
+    @media (prefers-color-scheme: dark) {
+      .disc { stroke: #44433d; stroke-width: 1.8; }
+    }
+  </style>
+  <circle class="disc" cx="32" cy="32" r="30"/>
+  <circle cx="32" cy="32" r="23" fill="none" stroke="#363531" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#363531" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="11" fill="#c86432"/>
+  <circle cx="32" cy="32" r="3" fill="#f7f6f2"/>
+</svg>
