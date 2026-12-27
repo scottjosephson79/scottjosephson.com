@@ -367,6 +367,10 @@ const renderPage = ({ title, description, active, extraStyles, body }) => `<!DOC
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
   <style>${sharedStyles}${extraStyles}
   </style>
 </head>
@@ -404,8 +408,10 @@ const renderCard = ({ title, subtitle, series, cover, url }, kind) => {
           </div>`;
 
   if (url) {
+    const isSpotify = url.includes("open.spotify.com");
+    const targetAttrs = isSpotify ? "" : ' target="_blank" rel="noopener noreferrer"';
     return `        <article class="card">
-          <a class="card-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}
+          <a class="card-link" href="${esc(url)}"${targetAttrs}>${inner}
           </a>
         </article>`;
   }
