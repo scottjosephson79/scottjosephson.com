@@ -101,5 +101,107 @@
         "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/41/97/82/41978223-87fe-22d5-b4a2-cac45ad23d17/1070104391.jpg/600x600bb.jpg"
       }
     ]
+  },
+  "shows": {
+    "dmb": [
+      {
+        "date": "1998-06-07",
+        "venue": "Giants Stadium",
+        "location": "East Rutherford, NJ",
+        "opener": "Ben Folds Five, Beck",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453054709&tid=19&where=1998"
+      },
+      {
+        "date": "2003-09-08",
+        "venue": "Tweeter Center for the Performing Arts",
+        "location": "Mansfield, MA",
+        "opener": "North Mississippi Allstars",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056010&tid=72&where=2003"
+      },
+      {
+        "date": "2004-07-17",
+        "venue": "ctnow.com Meadows Music Theatre",
+        "location": "Hartford, CT",
+        "opener": "N*E*R*D",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056095&tid=80&where=2004"
+      },
+      {
+        "date": "2005-07-09",
+        "venue": "Tweeter Center for the Performing Arts",
+        "location": "Mansfield, MA",
+        "opener": "G. Love & Special Sauce",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056214&tid=83&where=2005"
+      },
+      {
+        "date": "2006-07-29",
+        "venue": "New England Dodge Music Center",
+        "location": "Hartford, CT",
+        "opener": "Gov't Mule",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056289&tid=87&where=2006"
+      },
+      {
+        "date": "2007-09-25",
+        "venue": "Cricket Pavilion",
+        "location": "Phoenix, AZ",
+        "opener": "Stephen Marley",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056497&tid=96&where=2007"
+      },
+      {
+        "date": "2008-06-14",
+        "venue": "New England Dodge Music Center",
+        "location": "Hartford, CT",
+        "opener": "Alejandro Escovedo",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056548&tid=98&where=2008"
+      },
+      {
+        "date": "2009-06-06",
+        "venue": "Comcast Theatre",
+        "location": "Hartford, CT",
+        "opener": "Femi Kuti & The Positive Force",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056644&tid=106&where=2009"
+      },
+      {
+        "date": "2010-05-28",
+        "venue": "Comcast Theatre",
+        "location": "Hartford, CT",
+        "opener": "Sharon Jones & The Dap-Kings",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056760&tid=110&where=2010"
+      },
+      {
+        "date": "2011-09-17",
+        "venue": "Randall's Island Park (DMB Caravan)",
+        "location": "New York, NY",
+        "opener": "Brandi Carlile, Dispatch",
+        "note": "Rescheduled from Aug 27 at Governors Island due to Hurricane Irene",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056955&tid=115&where=2011"
+      },
+      {
+        "date": "2012-05-26",
+        "venue": "Comcast Theatre",
+        "location": "Hartford, CT",
+        "opener": "Carolina Chocolate Drops",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056979&tid=117&where=2012"
+      },
+      {
+        "date": "2013-05-26",
+        "venue": "Saratoga Performing Arts Center",
+        "location": "Saratoga Springs, NY",
+        "opener": "Galactic",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453057086&tid=120&where=2013"
+      },
+      {
+        "date": "2014-06-14",
+        "venue": "Susquehanna Bank Center",
+        "location": "Camden, NJ",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453057166&tid=125&where=2014"
+      },
+      {
+        "date": "2015-06-09",
+        "venue": "Nikon at Jones Beach Theater",
+        "location": "Wantagh, NY",
+        "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453060218&tid=128&where=2015"
+      }
+    ],
+    "other": []
   }
 }
