@@ -265,32 +265,6 @@
       pointer-events: none;
     }
 
-    /* Semicircular ticket-punch cutouts along the tear line */
-    .ticket-paper .ticket-tear {
-      position: relative;
-    }
-
-    .ticket-paper .ticket-tear::before,
-    .ticket-paper .ticket-tear::after {
-      content: "";
-      position: absolute;
-      left: -8px;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--bg);
-      box-shadow: inset 0 0 0 1px var(--border);
-      z-index: 2;
-    }
-
-    .ticket-paper .ticket-tear::before {
-      top: -8px;
-    }
-
-    .ticket-paper .ticket-tear::after {
-      bottom: -8px;
-    }
-
     /* Left barcode strip (paper tickets) */
     .ticket-barcode {
       display: flex;
@@ -667,21 +641,6 @@
       .ticket-digital .ticket-tear {
         border-top: 1px solid var(--perf);
         border-radius: 0;
-      }
-
-      .ticket-paper .ticket-tear::before,
-      .ticket-paper .ticket-tear::after {
-        top: -8px;
-        bottom: auto;
-      }
-
-      .ticket-paper .ticket-tear::before {
-        left: -8px;
-      }
-
-      .ticket-paper .ticket-tear::after {
-        left: auto;
-        right: -8px;
       }
 
       .tear-date {
