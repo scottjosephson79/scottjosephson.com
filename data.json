@@ -27,9 +27,10 @@
   "reading": {
     "current": [
       {
-        "title": "Rock*",
-        "author": "Chuck Klosterman",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/44/d8/24/44d82457-2e2f-92fc-aa4e-c46fa2de5cbc/9780306838019.jpg/600x600bb.jpg"
+        "title": "This Inevitable Ruin",
+        "series": "Dungeon Crawler Carl · Book 7",
+        "author": "Matt Dinniman",
+        "cover": "https://images.penguinrandomhouse.com/cover/9798217190041"
       },
       {
         "title": "Hyperadaptive",
@@ -43,6 +44,11 @@
       }
     ],
     "recent": [
+      {
+        "title": "Rock*",
+        "author": "Chuck Klosterman",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/44/d8/24/44d82457-2e2f-92fc-aa4e-c46fa2de5cbc/9780306838019.jpg/600x600bb.jpg"
+      },
       {
         "title": "The Gate of the Feral Gods",
         "series": "Dungeon Crawler Carl · Book 4",
