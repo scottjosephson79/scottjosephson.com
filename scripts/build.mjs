@@ -650,6 +650,18 @@ ${currentBookCards}
 ${recentBookCards}
       </div>
     </section>
+
+    <script>
+      if (/Android/i.test(navigator.userAgent)) {
+        for (const a of document.querySelectorAll('a[href^="https://open.spotify.com/album/"]')) {
+          const id = (a.href.split("/album/")[1] || "").split(/[?#]/)[0];
+          if (id) {
+            const fallback = encodeURIComponent(a.href);
+            a.href = "intent://album/" + id + "#Intent;scheme=spotify;package=com.spotify.music;S.browser_fallback_url=" + fallback + ";end";
+          }
+        }
+      }
+    </script>
 `;
 
 const homeHtml = renderPage({
