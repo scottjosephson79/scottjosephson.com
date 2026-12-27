@@ -54,7 +54,7 @@ const primaryQuery = `
         book {
           title
           slug
-          image { url }
+          image { url width height }
           contributions {
             contribution
             author { name }
@@ -78,7 +78,7 @@ const primaryQuery = `
         book {
           title
           slug
-          image { url }
+          image { url width height }
           contributions {
             contribution
             author { name }
@@ -152,13 +152,46 @@ if (!me) {
   process.exit(0);
 }
 
+const MIN_COVER_WIDTH = 280;
+const MIN_COVER_HEIGHT = 400;
+const MIN_COVER_BYTES = 18000;
+
+async function isLowResCover(imgObj) {
+  if (!imgObj?.url) return true;
+  if (imgObj.width && imgObj.height) {
+    return imgObj.width < MIN_COVER_WIDTH || imgObj.height < MIN_COVER_HEIGHT;
+  }
+  try {
+    const r = await fetch(imgObj.url, { method: "HEAD" });
+    const len = Number(r.headers.get("content-length") || 0);
+    if (len > 0) return len < MIN_COVER_BYTES;
+  } catch {}
+  return false;
+}
+
+const norm = (s = "") => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
 async function lookupAppleBookCover(title, author) {
   try {
-    const q = encodeURIComponent(`${title} ${author}`);
-    const r = await fetch(`https://itunes.apple.com/search?term=${q}&entity=ebook&limit=1`);
+    const shortTitle = title.split(":")[0].trim();
+    const firstAuthor = (author || "").split(",")[0].trim();
+    const authorLast = norm(firstAuthor).split(" ").pop() || "";
+    const normShort = norm(shortTitle);
+    const q = encodeURIComponent(`${shortTitle} ${firstAuthor}`);
+    const r = await fetch(`https://itunes.apple.com/search?term=${q}&entity=ebook&limit=5`);
     if (!r.ok) return "";
     const j = await r.json();
-    const art = j.results?.[0]?.artworkUrl100 || "";
+    const hit = (j.results || []).find((res) => {
+      const resTitle = norm(res.trackName || "");
+      const resArtist = norm(res.artistName || "");
+      const titleMatch =
+        resTitle === normShort ||
+        resTitle.includes(normShort) ||
+        normShort.includes(resTitle);
+      const authorMatch = !authorLast || resArtist.includes(authorLast);
+      return titleMatch && authorMatch && res.artworkUrl100;
+    });
+    const art = hit?.artworkUrl100 || "";
     return art ? art.replace("100x100bb", "600x600bb") : "";
   } catch {
     return "";
@@ -188,7 +221,11 @@ async function formatBook(ub) {
         : firstSeries.series.name;
   }
 
-  const cover = b.image?.url || (await lookupAppleBookCover(b.title, author));
+  let cover = b.image?.url || "";
+  if (await isLowResCover(b.image)) {
+    const sharper = await lookupAppleBookCover(b.title, author);
+    if (sharper) cover = sharper;
+  }
   const entry = { title: b.title };
   if (series) entry.series = series;
   if (author) entry.author = author;
