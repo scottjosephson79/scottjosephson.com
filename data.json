@@ -8,9 +8,15 @@
     "note": "past 90 days",
     "items": [
       {
+        "title": "Live Trax Vol. 54: Cow Palace",
+        "artist": "Dave Matthews Band",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021d4fe8a7bd1b5969db515d97",
+        "url": "https://open.spotify.com/album/1hdp8CrkluKzGztHxFW1TC"
+      },
+      {
         "title": "SOUR",
         "artist": "Olivia Rodrigo",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
         "url": "https://open.spotify.com/album/6s84u2TUpR3wdUv4NgKA2j"
       },
       {
@@ -22,14 +28,8 @@
       {
         "title": "The Age Of Aquarius",
         "artist": "The 5th Dimension",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3",
         "url": "https://open.spotify.com/album/1kVipwgtVNAaHM7Py341Ch"
-      },
-      {
-        "title": "Live Trax Vol. 54: Cow Palace",
-        "artist": "Dave Matthews Band",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021d4fe8a7bd1b5969db515d97",
-        "url": "https://open.spotify.com/album/1hdp8CrkluKzGztHxFW1TC"
       },
       {
         "title": "No Need To Argue (30th Anniversary / Super Deluxe Edition)",
@@ -60,45 +60,52 @@
   "reading": {
     "current": [
       {
-        "title": "This Inevitable Ruin",
-        "series": "Dungeon Crawler Carl · Book 7",
-        "author": "Matt Dinniman",
-        "cover": "https://images.penguinrandomhouse.com/cover/9798217190041"
-      },
-      {
         "title": "Hyperadaptive",
         "author": "Melissa M. Reeve",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/0c/d7/08/0cd708af-0b74-d981-c67c-57ef55c2b269/9781966280279.jpg/600x600bb.jpg"
+        "cover": "https://assets.hardcover.app/external_data/3167989/21c1697d3e9dfe5c3e453a4d1c41f8b94e82cdb6.jpeg",
+        "url": "https://hardcover.app/books/hyperadaptive"
       },
       {
-        "title": "When I Was Your Age",
+        "title": "When I Was Your Age: Life Lessons, Funny Stories & Questionable Parenting Advice from a Professional Clown",
         "author": "Kenan Thompson",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/e5/75/e5/e575e539-15f1-11ff-09c3-62f80180de8a/9780063348080.jpg/600x600bb.jpg"
+        "cover": "https://assets.hardcover.app/external_data/60357812/4047e7de8c4e301318a7f2cfe86d11c61c3043e5.jpeg",
+        "url": "https://hardcover.app/books/when-i-was-your-age-life-lessons-funny-stories-questionable-parenting-advice-from-a-professional-clown"
+      },
+      {
+        "title": "This Inevitable Ruin",
+        "series": "Dungeon Crawler Carl · Book 7",
+        "author": "Erik Wilson, Matt Dinniman",
+        "cover": "https://assets.hardcover.app/edition/32042174/54ee7e48-38e1-4303-824a-7da6156f5bfe.png",
+        "url": "https://hardcover.app/books/this-inevitable-ruin"
       }
     ],
     "recent": [
       {
-        "title": "Rock*",
-        "author": "Chuck Klosterman",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/44/d8/24/44d82457-2e2f-92fc-aa4e-c46fa2de5cbc/9780306838019.jpg/600x600bb.jpg"
+        "title": "The Call Of Earth",
+        "series": "Homecoming Saga · Book 2",
+        "author": "Orson Scott Card",
+        "cover": "https://assets.hardcover.app/edition/20263054/a344d59d2235a4a7dc5d3e270830fe6367bdb757.jpeg",
+        "url": "https://hardcover.app/books/the-call-of-earth-1993"
       },
       {
-        "title": "The Gate of the Feral Gods",
-        "series": "Dungeon Crawler Carl · Book 4",
-        "author": "Matt Dinniman",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a4/af/ed/a4afedcd-467f-b0d4-9c32-8c22695b76f9/1065721803.jpg/600x600bb.jpg"
+        "title": "American Conspiracies: Lies, Lies, and More Dirty Lies that the Government Tells Us",
+        "author": "Jesse Ventura, Dick Russell",
+        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/6f/77/8e/6f778ea6-a1c0-0ce9-c441-813175d94df9/9781626367340.jpg/600x600bb.jpg",
+        "url": "https://hardcover.app/books/american-conspiracies"
       },
       {
-        "title": "The Butcher's Masquerade",
-        "series": "Dungeon Crawler Carl · Book 5",
-        "author": "Matt Dinniman",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/3b/52/38/3b52384d-5186-bfdb-30ce-3dc89d0276a3/1065721811.jpg/600x600bb.jpg"
+        "title": "Specter of the Past",
+        "series": "Star Wars: The Hand of Thrawn Duology · Book 1",
+        "author": "Ralf Schmitz, Timothy Zahn",
+        "cover": "https://assets.hardcover.app/edition/28533788/1f40afc57a6f174aa0048f6f0f421f1fe716d61c.jpeg",
+        "url": "https://hardcover.app/books/specter-of-the-past"
       },
       {
-        "title": "The Eye of the Bedlam Bride",
-        "series": "Dungeon Crawler Carl · Book 6",
-        "author": "Matt Dinniman",
-        "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/41/97/82/41978223-87fe-22d5-b4a2-cac45ad23d17/1070104391.jpg/600x600bb.jpg"
+        "title": "Ender's Game",
+        "series": "Ender's Saga · Book 1",
+        "author": "Orson Scott Card",
+        "cover": "https://assets.hardcover.app/external_data/61075411/dd7e2678859a7230551382016b03219be682e693.jpeg",
+        "url": "https://hardcover.app/books/enders-game"
       }
     ]
   },
