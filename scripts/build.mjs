@@ -657,7 +657,7 @@ ${recentBookCards}
           const id = (a.href.split("/album/")[1] || "").split(/[?#]/)[0];
           if (id) {
             const fallback = encodeURIComponent(a.href);
-            a.href = "intent://album/" + id + "#Intent;scheme=spotify;package=com.spotify.music;S.browser_fallback_url=" + fallback + ";end";
+            a.href = "intent://open.spotify.com/album/" + id + "#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=" + fallback + ";end";
           }
         }
       }
