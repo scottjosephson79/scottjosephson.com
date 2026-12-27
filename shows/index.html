@@ -703,11 +703,62 @@
     }
 
     .venue-row {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      border: 0;
       padding: 0.8rem 1rem;
       background: var(--card-bg);
       border-radius: 9px;
       outline: 1px solid var(--ring);
       outline-offset: -1px;
+      cursor: pointer;
+      transition: transform 0.15s ease, outline-color 0.15s ease, background 0.15s ease;
+    }
+
+    .venue-row:hover {
+      transform: translateY(-1px);
+      outline-color: var(--muted);
+    }
+
+    .venue-row[aria-pressed="true"] {
+      outline: 2px solid var(--fg);
+      outline-offset: -2px;
+      background: var(--surface);
+    }
+
+    .venue-filter-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 1rem;
+      background: var(--surface);
+      border-radius: 8px;
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--fg);
+    }
+
+    .venue-filter-clear {
+      border: 0;
+      background: var(--card-bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      outline: 1px solid var(--ring);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .venue-filter-clear:hover {
+      background: var(--pill-hover);
     }
 
     .venue-top {
@@ -938,8 +989,13 @@
         <div class="stat"><span class="stat-num">407</span><span class="stat-label">total plays</span></div>
       </div>
 
+      <div id="venue-filter-bar" class="venue-filter-bar" role="status" aria-live="polite">
+        <span id="venue-filter-label"></span>
+        <button id="venue-filter-clear" type="button" class="venue-filter-clear">Show all 20 &times;</button>
+      </div>
+
       <div id="stubs" class="stubs">
-        <article class="ticket theme-msg-digital ticket-digital">
+        <article class="ticket theme-msg-digital ticket-digital" data-venue="Madison Square Garden">
           <div class="ticket-nfc" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <path d="M6.5 8.5a6.5 6.5 0 0 1 0 7" />
@@ -975,7 +1031,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-msg-digital ticket-digital">
+        <article class="ticket theme-msg-digital ticket-digital" data-venue="Madison Square Garden">
           <div class="ticket-nfc" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <path d="M6.5 8.5a6.5 6.5 0 0 1 0 7" />
@@ -1011,7 +1067,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-jones-beach ticket-paper">
+        <article class="ticket theme-jones-beach ticket-paper" data-venue="Jones Beach Theater">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 2.7%, transparent 2.7% 4.9%, currentColor 4.9% 6.5%, transparent 6.5% 7.8%, currentColor 7.8% 9.4%, transparent 9.4% 12.5%, currentColor 12.5% 16.3%, transparent 16.3% 19.4%, currentColor 19.4% 21%, transparent 21% 23.2%, currentColor 23.2% 25.9%, transparent 25.9% 28.1%, currentColor 28.1% 31.9%, transparent 31.9% 33.2%, currentColor 33.2% 34.8%, transparent 34.8% 37.9%, currentColor 37.9% 40.6%, transparent 40.6% 42.8%, currentColor 42.8% 45.5%, transparent 45.5% 46.8%, currentColor 46.8% 50.6%, transparent 50.6% 51.9%, currentColor 51.9% 54.6%, transparent 54.6% 56.8%, currentColor 56.8% 60.6%, transparent 60.6% 61.9%, currentColor 61.9% 63.5%, transparent 63.5% 65.7%, currentColor 65.7% 67.3%, transparent 67.3% 68.6%, currentColor 68.6% 70.2%, transparent 70.2% 72.4%, currentColor 72.4% 76.2%, transparent 76.2% 77.5%, currentColor 77.5% 79.1%, transparent 79.1% 82.2%, currentColor 82.2% 83.8%, transparent 83.8% 85.1%, currentColor 85.1% 87.8%, transparent 87.8% 89.1%, currentColor 89.1% 90.7%, transparent 90.7% 92.9%, currentColor 92.9% 94.5%, transparent 94.5% 97.6%, currentColor 97.6% 99.2%, transparent 99.2% 100%);"></div>
             <span class="serial">JB-20190717</span>
@@ -1043,7 +1099,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-jones-beach ticket-paper">
+        <article class="ticket theme-jones-beach ticket-paper" data-venue="Jones Beach Theater">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 2.7%, transparent 2.7% 4%, currentColor 4% 5.6%, transparent 5.6% 8.7%, currentColor 8.7% 11.4%, transparent 11.4% 13.6%, currentColor 13.6% 15.2%, transparent 15.2% 16.5%, currentColor 16.5% 19.2%, transparent 19.2% 22.3%, currentColor 22.3% 26.1%, transparent 26.1% 27.4%, currentColor 27.4% 29%, transparent 29% 31.2%, currentColor 31.2% 35%, transparent 35% 38.1%, currentColor 38.1% 41.9%, transparent 41.9% 44.1%, currentColor 44.1% 47.9%, transparent 47.9% 51%, currentColor 51% 54.8%, transparent 54.8% 57.9%, currentColor 57.9% 60.6%, transparent 60.6% 61.9%, currentColor 61.9% 63.5%, transparent 63.5% 64.8%, currentColor 64.8% 68.6%, transparent 68.6% 69.9%, currentColor 69.9% 72.6%, transparent 72.6% 73.9%, currentColor 73.9% 77.7%, transparent 77.7% 79%, currentColor 79% 81.7%, transparent 81.7% 84.8%, currentColor 84.8% 88.6%, transparent 88.6% 90.8%, currentColor 90.8% 92.4%, transparent 92.4% 95.5%, currentColor 95.5% 97.1%, transparent 97.1% 99.3%, currentColor 99.3% 100%);"></div>
             <span class="serial">JB-20180717</span>
@@ -1075,7 +1131,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-jones-beach-acoustic ticket-paper">
+        <article class="ticket theme-jones-beach-acoustic ticket-paper" data-venue="Jones Beach Theater">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 2.7%, transparent 2.7% 5.8%, currentColor 5.8% 7.4%, transparent 7.4% 9.6%, currentColor 9.6% 11.2%, transparent 11.2% 14.3%, currentColor 14.3% 18.1%, transparent 18.1% 21.2%, currentColor 21.2% 25%, transparent 25% 27.2%, currentColor 27.2% 31%, transparent 31% 32.3%, currentColor 32.3% 36.1%, transparent 36.1% 39.2%, currentColor 39.2% 40.8%, transparent 40.8% 43.9%, currentColor 43.9% 47.7%, transparent 47.7% 50.8%, currentColor 50.8% 52.4%, transparent 52.4% 54.6%, currentColor 54.6% 58.4%, transparent 58.4% 61.5%, currentColor 61.5% 64.2%, transparent 64.2% 66.4%, currentColor 66.4% 68%, transparent 68% 70.2%, currentColor 70.2% 72.9%, transparent 72.9% 75.1%, currentColor 75.1% 78.9%, transparent 78.9% 81.1%, currentColor 81.1% 83.8%, transparent 83.8% 86%, currentColor 86% 89.8%, transparent 89.8% 91.1%, currentColor 91.1% 92.7%, transparent 92.7% 94%, currentColor 94% 95.6%, transparent 95.6% 96.9%, currentColor 96.9% 100%);"></div>
             <span class="serial">JB-20170606</span>
@@ -1107,7 +1163,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-jones-beach ticket-paper">
+        <article class="ticket theme-jones-beach ticket-paper" data-venue="Jones Beach Theater">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 4.7%, currentColor 4.7% 6.3%, transparent 6.3% 9.4%, currentColor 9.4% 11%, transparent 11% 12.3%, currentColor 12.3% 13.9%, transparent 13.9% 17%, currentColor 17% 20.8%, transparent 20.8% 23.9%, currentColor 23.9% 25.5%, transparent 25.5% 28.6%, currentColor 28.6% 31.3%, transparent 31.3% 32.6%, currentColor 32.6% 36.4%, transparent 36.4% 38.6%, currentColor 38.6% 41.3%, transparent 41.3% 44.4%, currentColor 44.4% 48.2%, transparent 48.2% 49.5%, currentColor 49.5% 52.2%, transparent 52.2% 54.4%, currentColor 54.4% 58.2%, transparent 58.2% 61.3%, currentColor 61.3% 62.9%, transparent 62.9% 64.2%, currentColor 64.2% 65.8%, transparent 65.8% 68%, currentColor 68% 71.8%, transparent 71.8% 73.1%, currentColor 73.1% 76.9%, transparent 76.9% 80%, currentColor 80% 83.8%, transparent 83.8% 86%, currentColor 86% 87.6%, transparent 87.6% 90.7%, currentColor 90.7% 93.4%, transparent 93.4% 96.5%, currentColor 96.5% 99.2%, transparent 99.2% 100%);"></div>
             <span class="serial">JB-20160621</span>
@@ -1139,7 +1195,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-jones-beach ticket-paper">
+        <article class="ticket theme-jones-beach ticket-paper" data-venue="Jones Beach Theater">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 2.9%, currentColor 2.9% 4.5%, transparent 4.5% 7.6%, currentColor 7.6% 11.4%, transparent 11.4% 13.6%, currentColor 13.6% 17.4%, transparent 17.4% 19.6%, currentColor 19.6% 23.4%, transparent 23.4% 25.6%, currentColor 25.6% 27.2%, transparent 27.2% 29.4%, currentColor 29.4% 31%, transparent 31% 32.3%, currentColor 32.3% 36.1%, transparent 36.1% 37.4%, currentColor 37.4% 41.2%, transparent 41.2% 44.3%, currentColor 44.3% 47%, transparent 47% 50.1%, currentColor 50.1% 53.9%, transparent 53.9% 55.2%, currentColor 55.2% 59%, transparent 59% 62.1%, currentColor 62.1% 65.9%, transparent 65.9% 67.2%, currentColor 67.2% 71%, transparent 71% 74.1%, currentColor 74.1% 75.7%, transparent 75.7% 77.9%, currentColor 77.9% 79.5%, transparent 79.5% 80.8%, currentColor 80.8% 83.5%, transparent 83.5% 84.8%, currentColor 84.8% 87.5%, transparent 87.5% 88.8%, currentColor 88.8% 92.6%, transparent 92.6% 93.9%, currentColor 93.9% 97.7%, transparent 97.7% 99.9%, currentColor 99.9% 100%);"></div>
             <span class="serial">JB-20150609</span>
@@ -1171,7 +1227,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-camden-susquehanna ticket-paper">
+        <article class="ticket theme-camden-susquehanna ticket-paper" data-venue="Camden Waterfront Amphitheatre">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 3.8%, transparent 3.8% 6%, currentColor 6% 7.6%, transparent 7.6% 9.8%, currentColor 9.8% 13.6%, transparent 13.6% 15.8%, currentColor 15.8% 19.6%, transparent 19.6% 22.7%, currentColor 22.7% 25.4%, transparent 25.4% 26.7%, currentColor 26.7% 29.4%, transparent 29.4% 30.7%, currentColor 30.7% 32.3%, transparent 32.3% 34.5%, currentColor 34.5% 36.1%, transparent 36.1% 39.2%, currentColor 39.2% 41.9%, transparent 41.9% 45%, currentColor 45% 48.8%, transparent 48.8% 51%, currentColor 51% 52.6%, transparent 52.6% 55.7%, currentColor 55.7% 57.3%, transparent 57.3% 60.4%, currentColor 60.4% 64.2%, transparent 64.2% 65.5%, currentColor 65.5% 67.1%, transparent 67.1% 68.4%, currentColor 68.4% 72.2%, transparent 72.2% 73.5%, currentColor 73.5% 77.3%, transparent 77.3% 79.5%, currentColor 79.5% 83.3%, transparent 83.3% 86.4%, currentColor 86.4% 90.2%, transparent 90.2% 92.4%, currentColor 92.4% 96.2%, transparent 96.2% 99.3%, currentColor 99.3% 100%);"></div>
             <span class="serial">NJ-20140614</span>
@@ -1203,7 +1259,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-spac-2013 ticket-paper">
+        <article class="ticket theme-spac-2013 ticket-paper" data-venue="Saratoga Performing Arts Center">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 3.8%, transparent 3.8% 6%, currentColor 6% 9.8%, transparent 9.8% 12%, currentColor 12% 13.6%, transparent 13.6% 14.9%, currentColor 14.9% 17.6%, transparent 17.6% 18.9%, currentColor 18.9% 21.6%, transparent 21.6% 23.8%, currentColor 23.8% 25.4%, transparent 25.4% 27.6%, currentColor 27.6% 30.3%, transparent 30.3% 32.5%, currentColor 32.5% 34.1%, transparent 34.1% 36.3%, currentColor 36.3% 39%, transparent 39% 40.3%, currentColor 40.3% 44.1%, transparent 44.1% 46.3%, currentColor 46.3% 50.1%, transparent 50.1% 52.3%, currentColor 52.3% 55%, transparent 55% 57.2%, currentColor 57.2% 61%, transparent 61% 62.3%, currentColor 62.3% 66.1%, transparent 66.1% 67.4%, currentColor 67.4% 71.2%, transparent 71.2% 73.4%, currentColor 73.4% 77.2%, transparent 77.2% 79.4%, currentColor 79.4% 81%, transparent 81% 84.1%, currentColor 84.1% 85.7%, transparent 85.7% 87%, currentColor 87% 89.7%, transparent 89.7% 91%, currentColor 91% 92.6%, transparent 92.6% 95.7%, currentColor 95.7% 97.3%, transparent 97.3% 98.6%, currentColor 98.6% 100%);"></div>
             <span class="serial">SPAC-20130526</span>
@@ -1235,7 +1291,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-hartford-comcast ticket-paper">
+        <article class="ticket theme-hartford-comcast ticket-paper" data-venue="Hartford Amphitheatre (The Meadows)">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 2.7%, transparent 2.7% 4%, currentColor 4% 7.8%, transparent 7.8% 10%, currentColor 10% 12.7%, transparent 12.7% 14%, currentColor 14% 15.6%, transparent 15.6% 16.9%, currentColor 16.9% 18.5%, transparent 18.5% 19.8%, currentColor 19.8% 23.6%, transparent 23.6% 25.8%, currentColor 25.8% 27.4%, transparent 27.4% 30.5%, currentColor 30.5% 33.2%, transparent 33.2% 35.4%, currentColor 35.4% 38.1%, transparent 38.1% 40.3%, currentColor 40.3% 43%, transparent 43% 45.2%, currentColor 45.2% 46.8%, transparent 46.8% 48.1%, currentColor 48.1% 51.9%, transparent 51.9% 55%, currentColor 55% 58.8%, transparent 58.8% 60.1%, currentColor 60.1% 62.8%, transparent 62.8% 65.9%, currentColor 65.9% 67.5%, transparent 67.5% 69.7%, currentColor 69.7% 73.5%, transparent 73.5% 75.7%, currentColor 75.7% 77.3%, transparent 77.3% 78.6%, currentColor 78.6% 80.2%, transparent 80.2% 83.3%, currentColor 83.3% 84.9%, transparent 84.9% 87.1%, currentColor 87.1% 89.8%, transparent 89.8% 92%, currentColor 92% 94.7%, transparent 94.7% 96.9%, currentColor 96.9% 98.5%, transparent 98.5% 100%);"></div>
             <span class="serial">CT-20120526</span>
@@ -1267,7 +1323,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-caravan-2011 ticket-paper">
+        <article class="ticket theme-caravan-2011 ticket-paper" data-venue="Randall's Island Park">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 3.8%, transparent 3.8% 6.9%, currentColor 6.9% 8.5%, transparent 8.5% 10.7%, currentColor 10.7% 13.4%, transparent 13.4% 14.7%, currentColor 14.7% 16.3%, transparent 16.3% 18.5%, currentColor 18.5% 22.3%, transparent 22.3% 23.6%, currentColor 23.6% 25.2%, transparent 25.2% 26.5%, currentColor 26.5% 28.1%, transparent 28.1% 30.3%, currentColor 30.3% 31.9%, transparent 31.9% 34.1%, currentColor 34.1% 36.8%, transparent 36.8% 38.1%, currentColor 38.1% 39.7%, transparent 39.7% 42.8%, currentColor 42.8% 44.4%, transparent 44.4% 46.6%, currentColor 46.6% 48.2%, transparent 48.2% 51.3%, currentColor 51.3% 54%, transparent 54% 56.2%, currentColor 56.2% 60%, transparent 60% 62.2%, currentColor 62.2% 64.9%, transparent 64.9% 67.1%, currentColor 67.1% 70.9%, transparent 70.9% 74%, currentColor 74% 76.7%, transparent 76.7% 78%, currentColor 78% 80.7%, transparent 80.7% 82%, currentColor 82% 84.7%, transparent 84.7% 86%, currentColor 86% 87.6%, transparent 87.6% 89.8%, currentColor 89.8% 91.4%, transparent 91.4% 92.7%, currentColor 92.7% 95.4%, transparent 95.4% 97.6%, currentColor 97.6% 100%);"></div>
             <span class="serial">NYC-CARAVAN-11</span>
@@ -1299,7 +1355,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-hartford-comcast ticket-paper">
+        <article class="ticket theme-hartford-comcast ticket-paper" data-venue="Hartford Amphitheatre (The Meadows)">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 4.7%, currentColor 4.7% 7.4%, transparent 7.4% 8.7%, currentColor 8.7% 12.5%, transparent 12.5% 14.7%, currentColor 14.7% 18.5%, transparent 18.5% 20.7%, currentColor 20.7% 23.4%, transparent 23.4% 26.5%, currentColor 26.5% 29.2%, transparent 29.2% 32.3%, currentColor 32.3% 33.9%, transparent 33.9% 36.1%, currentColor 36.1% 38.8%, transparent 38.8% 41%, currentColor 41% 43.7%, transparent 43.7% 45%, currentColor 45% 48.8%, transparent 48.8% 51%, currentColor 51% 54.8%, transparent 54.8% 57%, currentColor 57% 59.7%, transparent 59.7% 61.9%, currentColor 61.9% 65.7%, transparent 65.7% 67.9%, currentColor 67.9% 71.7%, transparent 71.7% 74.8%, currentColor 74.8% 76.4%, transparent 76.4% 77.7%, currentColor 77.7% 81.5%, transparent 81.5% 83.7%, currentColor 83.7% 86.4%, transparent 86.4% 89.5%, currentColor 89.5% 93.3%, transparent 93.3% 94.6%, currentColor 94.6% 98.4%, transparent 98.4% 99.7%, currentColor 99.7% 100%);"></div>
             <span class="serial">CT-20100528</span>
@@ -1331,7 +1387,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-hartford-comcast ticket-paper">
+        <article class="ticket theme-hartford-comcast ticket-paper" data-venue="Hartford Amphitheatre (The Meadows)">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 3.8%, currentColor 3.8% 5.4%, transparent 5.4% 6.7%, currentColor 6.7% 8.3%, transparent 8.3% 11.4%, currentColor 11.4% 15.2%, transparent 15.2% 16.5%, currentColor 16.5% 19.2%, transparent 19.2% 22.3%, currentColor 22.3% 23.9%, transparent 23.9% 25.2%, currentColor 25.2% 27.9%, transparent 27.9% 29.2%, currentColor 29.2% 33%, transparent 33% 35.2%, currentColor 35.2% 37.9%, transparent 37.9% 41%, currentColor 41% 42.6%, transparent 42.6% 43.9%, currentColor 43.9% 47.7%, transparent 47.7% 49%, currentColor 49% 50.6%, transparent 50.6% 53.7%, currentColor 53.7% 56.4%, transparent 56.4% 58.6%, currentColor 58.6% 61.3%, transparent 61.3% 63.5%, currentColor 63.5% 65.1%, transparent 65.1% 67.3%, currentColor 67.3% 68.9%, transparent 68.9% 72%, currentColor 72% 73.6%, transparent 73.6% 74.9%, currentColor 74.9% 78.7%, transparent 78.7% 80%, currentColor 80% 83.8%, transparent 83.8% 86%, currentColor 86% 87.6%, transparent 87.6% 90.7%, currentColor 90.7% 93.4%, transparent 93.4% 95.6%, currentColor 95.6% 97.2%, transparent 97.2% 98.5%, currentColor 98.5% 100%);"></div>
             <span class="serial">CT-20090606</span>
@@ -1363,7 +1419,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-hartford-dodge ticket-paper">
+        <article class="ticket theme-hartford-dodge ticket-paper" data-venue="Hartford Amphitheatre (The Meadows)">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 4.7%, currentColor 4.7% 8.5%, transparent 8.5% 11.6%, currentColor 11.6% 13.2%, transparent 13.2% 16.3%, currentColor 16.3% 20.1%, transparent 20.1% 22.3%, currentColor 22.3% 26.1%, transparent 26.1% 27.4%, currentColor 27.4% 31.2%, transparent 31.2% 33.4%, currentColor 33.4% 37.2%, transparent 37.2% 38.5%, currentColor 38.5% 41.2%, transparent 41.2% 43.4%, currentColor 43.4% 47.2%, transparent 47.2% 50.3%, currentColor 50.3% 54.1%, transparent 54.1% 55.4%, currentColor 55.4% 57%, transparent 57% 59.2%, currentColor 59.2% 60.8%, transparent 60.8% 62.1%, currentColor 62.1% 65.9%, transparent 65.9% 68.1%, currentColor 68.1% 71.9%, transparent 71.9% 73.2%, currentColor 73.2% 75.9%, transparent 75.9% 78.1%, currentColor 78.1% 80.8%, transparent 80.8% 83.9%, currentColor 83.9% 86.6%, transparent 86.6% 89.7%, currentColor 89.7% 93.5%, transparent 93.5% 95.7%, currentColor 95.7% 99.5%, transparent 99.5% 100%);"></div>
             <span class="serial">CT-20080614</span>
@@ -1395,7 +1451,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-phoenix-cricket ticket-paper">
+        <article class="ticket theme-phoenix-cricket ticket-paper" data-venue="Cricket Pavilion">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 4.7%, currentColor 4.7% 7.4%, transparent 7.4% 9.6%, currentColor 9.6% 11.2%, transparent 11.2% 12.5%, currentColor 12.5% 14.1%, transparent 14.1% 16.3%, currentColor 16.3% 20.1%, transparent 20.1% 21.4%, currentColor 21.4% 23%, transparent 23% 24.3%, currentColor 24.3% 25.9%, transparent 25.9% 28.1%, currentColor 28.1% 30.8%, transparent 30.8% 32.1%, currentColor 32.1% 35.9%, transparent 35.9% 37.2%, currentColor 37.2% 41%, transparent 41% 43.2%, currentColor 43.2% 44.8%, transparent 44.8% 47.9%, currentColor 47.9% 49.5%, transparent 49.5% 50.8%, currentColor 50.8% 53.5%, transparent 53.5% 56.6%, currentColor 56.6% 59.3%, transparent 59.3% 61.5%, currentColor 61.5% 65.3%, transparent 65.3% 67.5%, currentColor 67.5% 71.3%, transparent 71.3% 72.6%, currentColor 72.6% 76.4%, transparent 76.4% 77.7%, currentColor 77.7% 81.5%, transparent 81.5% 84.6%, currentColor 84.6% 86.2%, transparent 86.2% 88.4%, currentColor 88.4% 91.1%, transparent 91.1% 93.3%, currentColor 93.3% 96%, transparent 96% 97.3%, currentColor 97.3% 100%);"></div>
             <span class="serial">AZ-20070925</span>
@@ -1427,7 +1483,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-hartford-dodge ticket-paper">
+        <article class="ticket theme-hartford-dodge ticket-paper" data-venue="Hartford Amphitheatre (The Meadows)">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 3.8%, transparent 3.8% 5.1%, currentColor 5.1% 6.7%, transparent 6.7% 8.9%, currentColor 8.9% 12.7%, transparent 12.7% 14.9%, currentColor 14.9% 17.6%, transparent 17.6% 18.9%, currentColor 18.9% 21.6%, transparent 21.6% 22.9%, currentColor 22.9% 26.7%, transparent 26.7% 28.9%, currentColor 28.9% 30.5%, transparent 30.5% 31.8%, currentColor 31.8% 34.5%, transparent 34.5% 37.6%, currentColor 37.6% 41.4%, transparent 41.4% 43.6%, currentColor 43.6% 46.3%, transparent 46.3% 47.6%, currentColor 47.6% 51.4%, transparent 51.4% 52.7%, currentColor 52.7% 56.5%, transparent 56.5% 57.8%, currentColor 57.8% 59.4%, transparent 59.4% 61.6%, currentColor 61.6% 65.4%, transparent 65.4% 68.5%, currentColor 68.5% 70.1%, transparent 70.1% 71.4%, currentColor 71.4% 73%, transparent 73% 74.3%, currentColor 74.3% 75.9%, transparent 75.9% 77.2%, currentColor 77.2% 78.8%, transparent 78.8% 80.1%, currentColor 80.1% 81.7%, transparent 81.7% 84.8%, currentColor 84.8% 86.4%, transparent 86.4% 88.6%, currentColor 88.6% 90.2%, transparent 90.2% 92.4%, currentColor 92.4% 94%, transparent 94% 96.2%, currentColor 96.2% 98.9%, transparent 98.9% 100%);"></div>
             <span class="serial">CT-20060729</span>
@@ -1459,7 +1515,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-tweeter-mansfield ticket-paper">
+        <article class="ticket theme-tweeter-mansfield ticket-paper" data-venue="Mansfield Amphitheatre (Great Woods)">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 3.8%, transparent 3.8% 6%, currentColor 6% 8.7%, transparent 8.7% 11.8%, currentColor 11.8% 13.4%, transparent 13.4% 15.6%, currentColor 15.6% 19.4%, transparent 19.4% 22.5%, currentColor 22.5% 25.2%, transparent 25.2% 27.4%, currentColor 27.4% 30.1%, transparent 30.1% 33.2%, currentColor 33.2% 37%, transparent 37% 38.3%, currentColor 38.3% 42.1%, transparent 42.1% 44.3%, currentColor 44.3% 48.1%, transparent 48.1% 51.2%, currentColor 51.2% 52.8%, transparent 52.8% 54.1%, currentColor 54.1% 55.7%, transparent 55.7% 58.8%, currentColor 58.8% 62.6%, transparent 62.6% 64.8%, currentColor 64.8% 66.4%, transparent 66.4% 67.7%, currentColor 67.7% 71.5%, transparent 71.5% 72.8%, currentColor 72.8% 75.5%, transparent 75.5% 76.8%, currentColor 76.8% 80.6%, transparent 80.6% 82.8%, currentColor 82.8% 84.4%, transparent 84.4% 85.7%, currentColor 85.7% 87.3%, transparent 87.3% 88.6%, currentColor 88.6% 91.3%, transparent 91.3% 93.5%, currentColor 93.5% 95.1%, transparent 95.1% 96.4%, currentColor 96.4% 100%);"></div>
             <span class="serial">MA-20050709</span>
@@ -1491,7 +1547,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-hartford-meadows ticket-paper">
+        <article class="ticket theme-hartford-meadows ticket-paper" data-venue="Hartford Amphitheatre (The Meadows)">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 2.9%, currentColor 2.9% 6.7%, transparent 6.7% 8%, currentColor 8% 10.7%, transparent 10.7% 13.8%, currentColor 13.8% 17.6%, transparent 17.6% 20.7%, currentColor 20.7% 24.5%, transparent 24.5% 27.6%, currentColor 27.6% 30.3%, transparent 30.3% 31.6%, currentColor 31.6% 35.4%, transparent 35.4% 38.5%, currentColor 38.5% 42.3%, transparent 42.3% 43.6%, currentColor 43.6% 47.4%, transparent 47.4% 50.5%, currentColor 50.5% 53.2%, transparent 53.2% 54.5%, currentColor 54.5% 56.1%, transparent 56.1% 58.3%, currentColor 58.3% 62.1%, transparent 62.1% 63.4%, currentColor 63.4% 67.2%, transparent 67.2% 70.3%, currentColor 70.3% 73%, transparent 73% 74.3%, currentColor 74.3% 75.9%, transparent 75.9% 79%, currentColor 79% 82.8%, transparent 82.8% 85.9%, currentColor 85.9% 88.6%, transparent 88.6% 89.9%, currentColor 89.9% 93.7%, transparent 93.7% 96.8%, currentColor 96.8% 100%);"></div>
             <span class="serial">CT-20040717</span>
@@ -1523,7 +1579,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-tweeter-camden ticket-paper">
+        <article class="ticket theme-tweeter-camden ticket-paper" data-venue="Camden Waterfront Amphitheatre">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 1.6%, transparent 1.6% 3.8%, currentColor 3.8% 6.5%, transparent 6.5% 7.8%, currentColor 7.8% 11.6%, transparent 11.6% 14.7%, currentColor 14.7% 18.5%, transparent 18.5% 20.7%, currentColor 20.7% 22.3%, transparent 22.3% 23.6%, currentColor 23.6% 25.2%, transparent 25.2% 26.5%, currentColor 26.5% 28.1%, transparent 28.1% 30.3%, currentColor 30.3% 33%, transparent 33% 36.1%, currentColor 36.1% 38.8%, transparent 38.8% 40.1%, currentColor 40.1% 41.7%, transparent 41.7% 44.8%, currentColor 44.8% 48.6%, transparent 48.6% 49.9%, currentColor 49.9% 52.6%, transparent 52.6% 53.9%, currentColor 53.9% 55.5%, transparent 55.5% 57.7%, currentColor 57.7% 60.4%, transparent 60.4% 61.7%, currentColor 61.7% 63.3%, transparent 63.3% 65.5%, currentColor 65.5% 69.3%, transparent 69.3% 72.4%, currentColor 72.4% 76.2%, transparent 76.2% 77.5%, currentColor 77.5% 79.1%, transparent 79.1% 80.4%, currentColor 80.4% 83.1%, transparent 83.1% 86.2%, currentColor 86.2% 87.8%, transparent 87.8% 89.1%, currentColor 89.1% 91.8%, transparent 91.8% 94.9%, currentColor 94.9% 96.5%, transparent 96.5% 98.7%, currentColor 98.7% 100%);"></div>
             <span class="serial">NJ-20030906</span>
@@ -1555,7 +1611,7 @@
             </div>
           </div>
         </article>
-        <article class="ticket theme-giants-1998 ticket-paper">
+        <article class="ticket theme-giants-1998 ticket-paper" data-venue="Giants Stadium">
           <div class="ticket-barcode" aria-hidden="true">
             <div class="bars" style="background-image: linear-gradient(180deg, currentColor 0% 3.8%, transparent 3.8% 6%, currentColor 6% 9.8%, transparent 9.8% 11.1%, currentColor 11.1% 13.8%, transparent 13.8% 16%, currentColor 16% 19.8%, transparent 19.8% 22%, currentColor 22% 23.6%, transparent 23.6% 24.9%, currentColor 24.9% 28.7%, transparent 28.7% 30.9%, currentColor 30.9% 32.5%, transparent 32.5% 33.8%, currentColor 33.8% 37.6%, transparent 37.6% 39.8%, currentColor 39.8% 43.6%, transparent 43.6% 45.8%, currentColor 45.8% 48.5%, transparent 48.5% 49.8%, currentColor 49.8% 51.4%, transparent 51.4% 54.5%, currentColor 54.5% 58.3%, transparent 58.3% 61.4%, currentColor 61.4% 64.1%, transparent 64.1% 66.3%, currentColor 66.3% 70.1%, transparent 70.1% 73.2%, currentColor 73.2% 75.9%, transparent 75.9% 78.1%, currentColor 78.1% 80.8%, transparent 80.8% 83%, currentColor 83% 84.6%, transparent 84.6% 87.7%, currentColor 87.7% 91.5%, transparent 91.5% 94.6%, currentColor 94.6% 96.2%, transparent 96.2% 97.5%, currentColor 97.5% 99.1%, transparent 99.1% 100%);"></div>
             <span class="serial">NJ-060798-GS</span>
@@ -1593,81 +1649,81 @@
 
     <section id="venues" aria-labelledby="venues-heading">
       <div class="section-head">
-        <h2 id="venues-heading">Venues <span class="note">&middot; 9 physical venues (renamed sponsors merged)</span></h2>
+        <h2 id="venues-heading">Venues <span class="note">&middot; 9 physical venues (click to filter)</span></h2>
       </div>
       <div class="venue-list">
-        <div class="venue-row">
+        <button type="button" class="venue-row" data-venue="Hartford Amphitheatre (The Meadows)" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Hartford Amphitheatre (The Meadows)</span>
             <span class="venue-count">6 shows</span>
           </div>
           <div class="venue-sub">Hartford, CT · also billed as Comcast Theatre, New England Dodge Music Center, ctnow.com Meadows Music Theatre</div>
           <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Jones Beach Theater" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Jones Beach Theater</span>
             <span class="venue-count">5 shows</span>
           </div>
           <div class="venue-sub">Wantagh, NY · also billed as Northwell Health at Jones Beach Theater, Nikon at Jones Beach Theater</div>
           <div class="bar-track"><div class="bar-fill" style="width: 83%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Camden Waterfront Amphitheatre" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Camden Waterfront Amphitheatre</span>
             <span class="venue-count">2 shows</span>
           </div>
           <div class="venue-sub">Camden, NJ · also billed as Susquehanna Bank Center, Tweeter Center at the Waterfront</div>
           <div class="bar-track"><div class="bar-fill" style="width: 33%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Madison Square Garden" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Madison Square Garden</span>
             <span class="venue-count">2 shows</span>
           </div>
           <div class="venue-sub">New York, NY</div>
           <div class="bar-track"><div class="bar-fill" style="width: 33%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Cricket Pavilion" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Cricket Pavilion</span>
             <span class="venue-count">1 show</span>
           </div>
           <div class="venue-sub">Phoenix, AZ</div>
           <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Giants Stadium" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Giants Stadium</span>
             <span class="venue-count">1 show</span>
           </div>
           <div class="venue-sub">East Rutherford, NJ</div>
           <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Mansfield Amphitheatre (Great Woods)" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Mansfield Amphitheatre (Great Woods)</span>
             <span class="venue-count">1 show</span>
           </div>
           <div class="venue-sub">Mansfield, MA · also billed as Tweeter Center for the Performing Arts</div>
           <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Randall's Island Park" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Randall's Island Park</span>
             <span class="venue-count">1 show</span>
           </div>
           <div class="venue-sub">New York, NY · also billed as Randall's Island Park (DMB Caravan)</div>
           <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
-        </div>
-        <div class="venue-row">
+        </button>
+        <button type="button" class="venue-row" data-venue="Saratoga Performing Arts Center" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">Saratoga Performing Arts Center</span>
             <span class="venue-count">1 show</span>
           </div>
           <div class="venue-sub">Saratoga Springs, NY</div>
           <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
-        </div>
+        </button>
       </div>
     </section>
 
@@ -2799,6 +2855,46 @@
         }
 
         renderRows();
+
+        // Venue tile filter
+        const venueButtons = Array.from(document.querySelectorAll(".venue-row[data-venue]"));
+        const stubsContainer = document.getElementById("stubs");
+        const stubs = stubsContainer ? Array.from(stubsContainer.querySelectorAll(".ticket[data-venue]")) : [];
+        const filterBar = document.getElementById("venue-filter-bar");
+        const filterLabel = document.getElementById("venue-filter-label");
+        const clearBtn = document.getElementById("venue-filter-clear");
+        let activeVenue = null;
+
+        const applyVenueFilter = (venue, scrollToStubs = false) => {
+          activeVenue = activeVenue === venue ? null : venue;
+          let count = 0;
+          for (const stub of stubs) {
+            const match = !activeVenue || stub.dataset.venue === activeVenue;
+            stub.style.display = match ? "" : "none";
+            if (match) count++;
+          }
+          for (const btn of venueButtons) {
+            btn.setAttribute("aria-pressed", String(btn.dataset.venue === activeVenue));
+          }
+          if (filterBar && filterLabel) {
+            if (activeVenue) {
+              filterLabel.textContent = "Showing " + count + (count === 1 ? " show" : " shows") + " at " + activeVenue;
+              filterBar.style.display = "flex";
+              if (scrollToStubs) {
+                filterBar.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            } else {
+              filterBar.style.display = "none";
+            }
+          }
+        };
+
+        for (const btn of venueButtons) {
+          btn.addEventListener("click", () => applyVenueFilter(btn.dataset.venue, true));
+        }
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => applyVenueFilter(null, false));
+        }
       })();
     </script>
 

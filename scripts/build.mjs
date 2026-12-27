@@ -679,7 +679,7 @@ const renderTicketStub = (show, defaultArtist = "Dave Matthews Band") => {
 
   const bannerText = isWarehouse ? `WAREHOUSE FAN ASSOCIATION · ${theme.issuer}` : theme.banner;
 
-  return `        <article class="${classes}">
+  return `        <article class="${classes}" data-venue="${esc(show.canonicalVenue || show.venue)}">
           ${leftStrip}
           <div class="ticket-main">
             <div class="ticket-banner">
@@ -1244,11 +1244,62 @@ const showsStyles = `
     }
 
     .venue-row {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      border: 0;
       padding: 0.8rem 1rem;
       background: var(--card-bg);
       border-radius: 9px;
       outline: 1px solid var(--ring);
       outline-offset: -1px;
+      cursor: pointer;
+      transition: transform 0.15s ease, outline-color 0.15s ease, background 0.15s ease;
+    }
+
+    .venue-row:hover {
+      transform: translateY(-1px);
+      outline-color: var(--muted);
+    }
+
+    .venue-row[aria-pressed="true"] {
+      outline: 2px solid var(--fg);
+      outline-offset: -2px;
+      background: var(--surface);
+    }
+
+    .venue-filter-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 1rem;
+      background: var(--surface);
+      border-radius: 8px;
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--fg);
+    }
+
+    .venue-filter-clear {
+      border: 0;
+      background: var(--card-bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      outline: 1px solid var(--ring);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .venue-filter-clear:hover {
+      background: var(--pill-hover);
     }
 
     .venue-top {
@@ -1519,14 +1570,14 @@ const venueRowsHtml = venueStats
     if (aliasList.length) {
       subBits.push(`also billed as ${aliasList.join(", ")}`);
     }
-    return `        <div class="venue-row">
+    return `        <button type="button" class="venue-row" data-venue="${esc(v.name)}" aria-pressed="false">
           <div class="venue-top">
             <span class="venue-name">${esc(v.name)}</span>
             <span class="venue-count">${v.count} ${v.count === 1 ? "show" : "shows"}</span>
           </div>
           <div class="venue-sub">${esc(subBits.join(" · "))}</div>
           <div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div>
-        </div>`;
+        </button>`;
   })
   .join("\n");
 
@@ -1582,6 +1633,11 @@ const showsBody = `
         ${totalPlays ? `<div class="stat"><span class="stat-num">${totalPlays}</span><span class="stat-label">total plays</span></div>` : ""}
       </div>
 
+      <div id="venue-filter-bar" class="venue-filter-bar" role="status" aria-live="polite">
+        <span id="venue-filter-label"></span>
+        <button id="venue-filter-clear" type="button" class="venue-filter-clear">Show all ${dmbShows.length} &times;</button>
+      </div>
+
       <div id="stubs" class="stubs">
 ${dmbShows.map((s) => renderTicketStub(s, "Dave Matthews Band")).join("\n")}
       </div>
@@ -1590,7 +1646,7 @@ ${dmbFootnoteHtml}
 
     <section id="venues" aria-labelledby="venues-heading">
       <div class="section-head">
-        <h2 id="venues-heading">Venues <span class="note">&middot; ${venueStats.length} physical venues (renamed sponsors merged)</span></h2>
+        <h2 id="venues-heading">Venues <span class="note">&middot; ${venueStats.length} physical venues (click to filter)</span></h2>
       </div>
       <div class="venue-list">
 ${venueRowsHtml}
@@ -1683,6 +1739,46 @@ ${songRowsHtml}
         }
 
         renderRows();
+
+        // Venue tile filter
+        const venueButtons = Array.from(document.querySelectorAll(".venue-row[data-venue]"));
+        const stubsContainer = document.getElementById("stubs");
+        const stubs = stubsContainer ? Array.from(stubsContainer.querySelectorAll(".ticket[data-venue]")) : [];
+        const filterBar = document.getElementById("venue-filter-bar");
+        const filterLabel = document.getElementById("venue-filter-label");
+        const clearBtn = document.getElementById("venue-filter-clear");
+        let activeVenue = null;
+
+        const applyVenueFilter = (venue, scrollToStubs = false) => {
+          activeVenue = activeVenue === venue ? null : venue;
+          let count = 0;
+          for (const stub of stubs) {
+            const match = !activeVenue || stub.dataset.venue === activeVenue;
+            stub.style.display = match ? "" : "none";
+            if (match) count++;
+          }
+          for (const btn of venueButtons) {
+            btn.setAttribute("aria-pressed", String(btn.dataset.venue === activeVenue));
+          }
+          if (filterBar && filterLabel) {
+            if (activeVenue) {
+              filterLabel.textContent = "Showing " + count + (count === 1 ? " show" : " shows") + " at " + activeVenue;
+              filterBar.style.display = "flex";
+              if (scrollToStubs) {
+                filterBar.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            } else {
+              filterBar.style.display = "none";
+            }
+          }
+        };
+
+        for (const btn of venueButtons) {
+          btn.addEventListener("click", () => applyVenueFilter(btn.dataset.venue, true));
+        }
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => applyVenueFilter(null, false));
+        }
       })();
     </script>
 ${otherSectionHtml}`;
