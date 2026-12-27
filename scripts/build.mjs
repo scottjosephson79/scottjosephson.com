@@ -359,13 +359,28 @@ const renderNav = (active) => {
       </nav>`;
 };
 
-const renderPage = ({ title, description, active, extraStyles, body }) => `<!DOCTYPE html>
+const renderPage = ({ title, description, path = "/", active, extraStyles, body }) => {
+  const canonicalUrl = `https://${data.domain}${path}`;
+  const ogImage = `https://${data.domain}/og-image.png`;
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${esc(canonicalUrl)}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(canonicalUrl)}">
+  <meta property="og:image" content="${esc(ogImage)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(ogImage)}">
   <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="/site.webmanifest">
@@ -392,14 +407,16 @@ ${body}
 </body>
 </html>
 `;
+};
 
 // ---------- HOME PAGE ----------
 const renderCard = ({ title, subtitle, series, cover, url }, kind, eager = false) => {
-  const alt = subtitle ? `${title} by ${subtitle}` : title;
+  const displayTitle = kind === "book" && title.includes(":") ? title.split(":")[0].trim() : title;
+  const alt = subtitle ? `${displayTitle} by ${subtitle}` : displayTitle;
   const loadAttr = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   const media = cover
     ? `<img src="${esc(cover)}" alt="${esc(alt)}" ${loadAttr} decoding="async">`
-    : `<div class="cover-fallback"><span>${esc(title)}</span></div>`;
+    : `<div class="cover-fallback"><span>${esc(displayTitle)}</span></div>`;
 
   let seriesHtml = "";
   if (series) {
@@ -410,13 +427,15 @@ const renderCard = ({ title, subtitle, series, cover, url }, kind, eager = false
         : `<div class="series">${esc(series)}</div>`;
   }
 
+  const titleAttr = displayTitle !== title ? ` title="${esc(title)}"` : "";
+
   const inner = `
           <div class="cover ${kind}">
             ${media}
           </div>
           <div class="meta">
             ${seriesHtml}
-            <div class="title">${esc(title)}</div>
+            <div class="title"${titleAttr}>${esc(displayTitle)}</div>
             ${subtitle ? `<div class="subtitle">${esc(subtitle)}</div>` : ""}
           </div>`;
 
@@ -1823,11 +1842,76 @@ const showsDir = resolve(root, "shows");
 mkdirSync(showsDir, { recursive: true });
 const showsHtml = renderPage({
   title: `Shows · ${data.name}`,
-  description: `Concerts attended by ${data.name}, including Dave Matthews Band shows with DMB Almanac setlists.`,
+  description: `${dmbShows.length} Dave Matthews Band shows (${yearSpan}) with setlists, venues, and ${songStats.length} unique songs heard live.`,
+  path: "/shows",
   active: "shows",
   extraStyles: showsStyles,
   body: showsBody,
 });
 
 writeFileSync(resolve(showsDir, "index.html"), showsHtml, "utf8");
-console.log(`Built index.html and shows/index.html (${dmbShows.length} DMB ticket stubs)`);
+
+// ---------- 404 PAGE ----------
+const notFoundStyles = `
+    .nf {
+      padding: 3rem 0 2rem;
+    }
+
+    .nf-code {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .nf-msg {
+      font-size: 1.05rem;
+      color: var(--fg);
+      margin: 0 0 1.5rem;
+    }
+
+    .nf-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nf-btn {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--fg);
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      outline: 1px solid var(--ring);
+      transition: background 0.15s ease;
+    }
+
+    .nf-btn:hover {
+      background: var(--pill-hover);
+    }
+`;
+
+const notFoundHtml = renderPage({
+  title: `404 · ${data.name}`,
+  description: `Page not found on ${data.domain}.`,
+  path: "/404.html",
+  active: "none",
+  extraStyles: notFoundStyles,
+  body: `
+    <section class="nf">
+      <p class="nf-code">404</p>
+      <p class="nf-msg">Nothing at this address.</p>
+      <div class="nf-links">
+        <a class="nf-btn" href="/">Back home</a>
+        <a class="nf-btn" href="/shows">View shows</a>
+      </div>
+    </section>
+`,
+});
+
+writeFileSync(resolve(root, "404.html"), notFoundHtml, "utf8");
+console.log(`Built index.html, shows/index.html (${dmbShows.length} DMB ticket stubs), and 404.html`);
