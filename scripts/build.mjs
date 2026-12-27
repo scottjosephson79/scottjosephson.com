@@ -184,27 +184,27 @@ const getTicketTheme = (show) => {
 const sharedStyles = `
     :root {
       color-scheme: light dark;
-      --bg: #f7f6f2;
-      --surface: #efede6;
-      --card-bg: #ffffff;
-      --fg: #151513;
-      --muted: #6c6b65;
-      --rule: #e4e2da;
-      --ring: rgba(0, 0, 0, 0.08);
-      --pill-bg: rgba(0, 0, 0, 0.04);
-      --pill-hover: rgba(0, 0, 0, 0.09);
-      --shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
-      --shadow-hover: 0 18px 38px -12px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.08);
+      --bg: #e9edf2;
+      --surface: #dde3eb;
+      --card-bg: #f5f7fa;
+      --fg: #141820;
+      --muted: #5a6473;
+      --rule: #d3dbe6;
+      --ring: rgba(20, 24, 32, 0.09);
+      --pill-bg: rgba(20, 24, 32, 0.05);
+      --pill-hover: rgba(20, 24, 32, 0.1);
+      --shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.24), 0 2px 6px rgba(15, 23, 42, 0.07);
+      --shadow-hover: 0 18px 38px -12px rgba(15, 23, 42, 0.32), 0 4px 12px rgba(15, 23, 42, 0.09);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f0f0e;
-        --surface: #1b1b19;
-        --card-bg: #161614;
-        --fg: #f1f0ea;
-        --muted: #8e8d84;
-        --rule: #242420;
+        --bg: #121316;
+        --surface: #1b1d22;
+        --card-bg: #17191e;
+        --fg: #f0f1f4;
+        --muted: #8d94a3;
+        --rule: #262930;
         --ring: rgba(255, 255, 255, 0.1);
         --pill-bg: rgba(255, 255, 255, 0.06);
         --pill-hover: rgba(255, 255, 255, 0.12);
@@ -381,8 +381,8 @@ const renderPage = ({ title, description, path = "/", active, extraStyles, body 
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(ogImage)}">
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e9edf2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
