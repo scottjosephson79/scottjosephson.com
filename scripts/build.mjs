@@ -394,18 +394,28 @@ ${body}
 `;
 
 // ---------- HOME PAGE ----------
-const renderCard = ({ title, subtitle, series, cover, url }, kind) => {
+const renderCard = ({ title, subtitle, series, cover, url }, kind, eager = false) => {
   const alt = subtitle ? `${title} by ${subtitle}` : title;
+  const loadAttr = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   const media = cover
-    ? `<img src="${esc(cover)}" alt="${esc(alt)}" loading="lazy" decoding="async">`
+    ? `<img src="${esc(cover)}" alt="${esc(alt)}" ${loadAttr} decoding="async">`
     : `<div class="cover-fallback"><span>${esc(title)}</span></div>`;
+
+  let seriesHtml = "";
+  if (series) {
+    const parts = series.split(/\s*·\s*/).filter(Boolean);
+    seriesHtml =
+      parts.length > 1
+        ? `<div class="series">${parts.map((p) => `<span>${esc(p)}</span>`).join("")}</div>`
+        : `<div class="series">${esc(series)}</div>`;
+  }
 
   const inner = `
           <div class="cover ${kind}">
             ${media}
           </div>
           <div class="meta">
-            ${series ? `<div class="series">${esc(series)}</div>` : ""}
+            ${seriesHtml}
             <div class="title">${esc(title)}</div>
             ${subtitle ? `<div class="subtitle">${esc(subtitle)}</div>` : ""}
           </div>`;
@@ -432,7 +442,8 @@ const listeningCards = (data.listening?.items || [])
         cover: item.cover,
         url: item.url,
       },
-      "album"
+      "album",
+      true
     )
   )
   .join("\n");
@@ -451,7 +462,8 @@ const currentBookCards = (data.reading?.current || [])
         cover: book.cover,
         url: book.url,
       },
-      "book"
+      "book",
+      true
     )
   )
   .join("\n");
@@ -478,7 +490,7 @@ const homeStyles = `
     }
 
     .grid-albums {
-      grid-template-columns: repeat(auto-fill, minmax(148px, 168px));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .grid-books {
@@ -560,11 +572,15 @@ const homeStyles = `
     }
 
     .series {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.02em;
+      line-height: 1.35;
       color: var(--muted);
-      margin-bottom: 0.18rem;
+      margin-bottom: 0.25rem;
     }
 
     .title {
@@ -1269,6 +1285,10 @@ const showsStyles = `
       background: var(--surface);
     }
 
+    .nowrap {
+      white-space: nowrap;
+    }
+
     .venue-filter-bar {
       display: none;
       align-items: center;
@@ -1276,6 +1296,7 @@ const showsStyles = `
       gap: 0.75rem;
       padding: 0.55rem 0.9rem;
       margin-bottom: 1rem;
+      scroll-margin-top: 1.25rem;
       background: var(--surface);
       border-radius: 8px;
       outline: 1px solid var(--ring);
@@ -1447,11 +1468,9 @@ const showsStyles = `
     .song-years {
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
       font-size: 10.5px;
+      line-height: 1.45;
       color: var(--muted);
-      margin-top: 0.1rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin-top: 0.15rem;
     }
 
     .song-count {
@@ -1500,6 +1519,14 @@ const showsStyles = `
     @media (max-width: 640px) {
       .song-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem 1rem;
       }
     }
 `;
@@ -1625,7 +1652,7 @@ const showsBody = `
 
     <section id="dmb" aria-labelledby="dmb-heading">
       <div class="section-head">
-        <h2 id="dmb-heading">Dave Matthews Band <span class="note">&middot; setlists via DMB Almanac</span></h2>
+        <h2 id="dmb-heading">Dave Matthews Band <span class="note">&middot; setlists via <span class="nowrap">DMB Almanac</span></span></h2>
         <div class="subnav">
           <a href="#stubs">Stubs</a>
           <a href="#venues">Venues</a>

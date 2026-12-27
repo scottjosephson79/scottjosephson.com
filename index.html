@@ -184,7 +184,7 @@
     }
 
     .grid-albums {
-      grid-template-columns: repeat(auto-fill, minmax(148px, 168px));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .grid-books {
@@ -266,11 +266,15 @@
     }
 
     .series {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.02em;
+      line-height: 1.35;
       color: var(--muted);
-      margin-bottom: 0.18rem;
+      margin-bottom: 0.25rem;
     }
 
     .title {
@@ -316,7 +320,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/6s84u2TUpR3wdUv4NgKA2j">
           <div class="cover album">
-            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a91c10fe9472d9bd89802e5a" alt="SOUR by Olivia Rodrigo" loading="lazy" decoding="async">
+            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a91c10fe9472d9bd89802e5a" alt="SOUR by Olivia Rodrigo" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -328,7 +332,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/3WZZF72ihlKPZBS4zSsNHl">
           <div class="cover album">
-            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025cf234eeb7a2edf44bf64a46" alt="you seem pretty sad for a girl so in love by Olivia Rodrigo" loading="lazy" decoding="async">
+            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025cf234eeb7a2edf44bf64a46" alt="you seem pretty sad for a girl so in love by Olivia Rodrigo" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -340,7 +344,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/1kVipwgtVNAaHM7Py341Ch">
           <div class="cover album">
-            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3" alt="The Age Of Aquarius by The 5th Dimension" loading="lazy" decoding="async">
+            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3" alt="The Age Of Aquarius by The 5th Dimension" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -352,7 +356,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/1hdp8CrkluKzGztHxFW1TC">
           <div class="cover album">
-            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021d4fe8a7bd1b5969db515d97" alt="Live Trax Vol. 54: Cow Palace by Dave Matthews Band" loading="lazy" decoding="async">
+            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021d4fe8a7bd1b5969db515d97" alt="Live Trax Vol. 54: Cow Palace by Dave Matthews Band" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -364,7 +368,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/5VJ5kSs6Pct7Wh9cPQyJeC">
           <div class="cover album">
-            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02065521456fc12b339e89c5bf" alt="No Need To Argue (30th Anniversary / Super Deluxe Edition) by The Cranberries" loading="lazy" decoding="async">
+            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02065521456fc12b339e89c5bf" alt="No Need To Argue (30th Anniversary / Super Deluxe Edition) by The Cranberries" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -376,7 +380,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/6xg3zSgRcJDnPagx8cmXeA">
           <div class="cover album">
-            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029939165f617ebca847c4ac10" alt="Wishbone by Conan Gray" loading="lazy" decoding="async">
+            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029939165f617ebca847c4ac10" alt="Wishbone by Conan Gray" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -388,7 +392,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/7j7lsExGJtBHLgDYzjclwk">
           <div class="cover album">
-            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026c6610322fc60bfb41481273" alt="All Things Must Pass (2014 Remaster) by George Harrison" loading="lazy" decoding="async">
+            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026c6610322fc60bfb41481273" alt="All Things Must Pass (2014 Remaster) by George Harrison" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -400,7 +404,7 @@
         <article class="card">
           <a class="card-link" href="https://open.spotify.com/album/1xJHno7SmdVtZAtXbdbDZp">
           <div class="cover album">
-            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e85259a1cae29a8d91f2093d" alt="GUTS by Olivia Rodrigo" loading="lazy" decoding="async">
+            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e85259a1cae29a8d91f2093d" alt="GUTS by Olivia Rodrigo" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -421,17 +425,17 @@
       <div class="grid grid-books">
         <article class="card">
           <div class="cover book">
-            <img src="https://images.penguinrandomhouse.com/cover/9798217190041" alt="This Inevitable Ruin by Matt Dinniman" loading="lazy" decoding="async">
+            <img src="https://images.penguinrandomhouse.com/cover/9798217190041" alt="This Inevitable Ruin by Matt Dinniman" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
-            <div class="series">Dungeon Crawler Carl · Book 7</div>
+            <div class="series"><span>Dungeon Crawler Carl</span><span>Book 7</span></div>
             <div class="title">This Inevitable Ruin</div>
             <div class="subtitle">Matt Dinniman</div>
           </div>
         </article>
         <article class="card">
           <div class="cover book">
-            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/0c/d7/08/0cd708af-0b74-d981-c67c-57ef55c2b269/9781966280279.jpg/600x600bb.jpg" alt="Hyperadaptive by Melissa M. Reeve" loading="lazy" decoding="async">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/0c/d7/08/0cd708af-0b74-d981-c67c-57ef55c2b269/9781966280279.jpg/600x600bb.jpg" alt="Hyperadaptive by Melissa M. Reeve" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -441,7 +445,7 @@
         </article>
         <article class="card">
           <div class="cover book">
-            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/e5/75/e5/e575e539-15f1-11ff-09c3-62f80180de8a/9780063348080.jpg/600x600bb.jpg" alt="When I Was Your Age by Kenan Thompson" loading="lazy" decoding="async">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/e5/75/e5/e575e539-15f1-11ff-09c3-62f80180de8a/9780063348080.jpg/600x600bb.jpg" alt="When I Was Your Age by Kenan Thompson" fetchpriority="high" decoding="async">
           </div>
           <div class="meta">
             
@@ -468,7 +472,7 @@
             <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a4/af/ed/a4afedcd-467f-b0d4-9c32-8c22695b76f9/1065721803.jpg/600x600bb.jpg" alt="The Gate of the Feral Gods by Matt Dinniman" loading="lazy" decoding="async">
           </div>
           <div class="meta">
-            <div class="series">Dungeon Crawler Carl · Book 4</div>
+            <div class="series"><span>Dungeon Crawler Carl</span><span>Book 4</span></div>
             <div class="title">The Gate of the Feral Gods</div>
             <div class="subtitle">Matt Dinniman</div>
           </div>
@@ -478,7 +482,7 @@
             <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/3b/52/38/3b52384d-5186-bfdb-30ce-3dc89d0276a3/1065721811.jpg/600x600bb.jpg" alt="The Butcher's Masquerade by Matt Dinniman" loading="lazy" decoding="async">
           </div>
           <div class="meta">
-            <div class="series">Dungeon Crawler Carl · Book 5</div>
+            <div class="series"><span>Dungeon Crawler Carl</span><span>Book 5</span></div>
             <div class="title">The Butcher's Masquerade</div>
             <div class="subtitle">Matt Dinniman</div>
           </div>
@@ -488,7 +492,7 @@
             <img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/41/97/82/41978223-87fe-22d5-b4a2-cac45ad23d17/1070104391.jpg/600x600bb.jpg" alt="The Eye of the Bedlam Bride by Matt Dinniman" loading="lazy" decoding="async">
           </div>
           <div class="meta">
-            <div class="series">Dungeon Crawler Carl · Book 6</div>
+            <div class="series"><span>Dungeon Crawler Carl</span><span>Book 6</span></div>
             <div class="title">The Eye of the Bedlam Bride</div>
             <div class="subtitle">Matt Dinniman</div>
           </div>
