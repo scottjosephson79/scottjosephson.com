@@ -791,6 +791,10 @@ const showsStyles = `
     }
 
     /* Paper grain sheen */
+    .ticket-paper {
+      overflow: hidden;
+    }
+
     .ticket-paper::before {
       content: "";
       position: absolute;
