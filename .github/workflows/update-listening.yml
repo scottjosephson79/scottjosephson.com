@@ -1,4 +1,4 @@
-name: Refresh listening from Last.fm
+name: Refresh listening from ListenBrainz
 
 on:
   schedule:
@@ -19,13 +19,12 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Fetch top albums from Last.fm
+      - name: Fetch top albums from ListenBrainz
         env:
-          LASTFM_USER: ${{ secrets.LASTFM_USER }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-          LASTFM_PERIOD: 3month
-          LASTFM_LIMIT: 5
-        run: node scripts/update-lastfm.mjs
+          LISTENBRAINZ_USER: scottjosephson
+          LISTENBRAINZ_DAYS: 90
+          LISTENBRAINZ_LIMIT: 8
+        run: node scripts/update-listenbrainz.mjs
 
       - name: Rebuild index.html
         run: node scripts/build.mjs
