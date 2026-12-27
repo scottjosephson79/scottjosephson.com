@@ -692,11 +692,18 @@ const renderTicketStub = (show, defaultArtist = "Dave Matthews Band") => {
               <span class="tear-md">${esc(month)} ${esc(day)}</span>
               <span class="tear-yr">${esc(year)}</span>
             </div>
-            ${
-              show.setlist
-                ? `<a class="tear-link" href="${esc(show.setlist)}" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>`
-                : ""
-            }
+            <div class="tear-links">
+              ${
+                show.setlist
+                  ? `<a class="tear-link" href="${esc(show.setlist)}" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>`
+                  : ""
+              }
+              ${
+                show.daveAndTimSet?.setlist
+                  ? `<a class="tear-link tear-link-sub" href="${esc(show.daveAndTimSet.setlist)}" target="_blank" rel="noopener noreferrer">Dave &amp; Tim <span aria-hidden="true">&#8599;</span></a>`
+                  : ""
+              }
+            </div>
           </div>
         </article>`;
 };
@@ -966,6 +973,13 @@ const showsStyles = `
       margin-top: 0.05rem;
     }
 
+    .tear-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
     .tear-link {
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
       font-size: 10.5px;
@@ -981,10 +995,17 @@ const showsStyles = `
       transition: background 0.15s ease, color 0.15s ease;
     }
 
+    .tear-link-sub {
+      font-size: 9.5px;
+      padding: 0.24rem 0.52rem;
+      opacity: 0.88;
+    }
+
     .tear-link:hover {
       background: var(--accent);
       color: var(--accent-fg);
       border-color: transparent;
+      opacity: 1;
     }
 
     /* ---------- DIGITAL PASS (2023-2024 MSG) ---------- */
@@ -1207,8 +1228,324 @@ const showsStyles = `
       .tear-yr {
         font-size: 0.95rem;
       }
+
+      .tear-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+    }
+
+    /* ---------- SUBNAV, FOOTNOTE, VENUES & SONGS ---------- */
+    .subnav {
+      display: flex;
+      gap: 1rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .subnav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .subnav a:hover {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footnote {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 1.25rem 0 0;
+      padding-left: 0.25rem;
+    }
+
+    .venue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .venue-row {
+      padding: 0.8rem 1rem;
+      background: var(--card-bg);
+      border-radius: 9px;
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+    }
+
+    .venue-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .venue-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .venue-count {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    .venue-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .bar-track {
+      height: 5px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.55rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--fg);
+      opacity: 0.65;
+      border-radius: 999px;
+    }
+
+    .song-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .song-search {
+      flex: 1 1 13rem;
+      max-width: 20rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--ring);
+      background: var(--card-bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .song-search:focus {
+      border-color: var(--muted);
+    }
+
+    .sort-group {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 0.2rem;
+      border-radius: 8px;
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+    }
+
+    .sort-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sort-btn[aria-pressed="true"] {
+      background: var(--card-bg);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 1.25rem;
+    }
+
+    .song-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .song-info {
+      min-width: 0;
+    }
+
+    .song-title {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .dt-tag {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .song-years {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 0.1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-count {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--fg);
+      background: var(--surface);
+      padding: 0.15rem 0.48rem;
+      border-radius: 999px;
+      min-width: 2.1rem;
+      text-align: center;
+    }
+
+    .song-empty {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0.75rem 0;
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .song-grid {
+        grid-template-columns: 1fr;
+      }
     }
 `;
+
+// Compute merged venue stats (combining renamed venues via canonicalVenue)
+const venueMap = new Map();
+for (const show of dmbShows) {
+  const key = show.canonicalVenue || show.venue;
+  const existing = venueMap.get(key);
+  if (existing) {
+    existing.count += 1;
+    existing.names.add(show.venue);
+    existing.years.push(show.date.slice(0, 4));
+  } else {
+    venueMap.set(key, {
+      name: key,
+      location: show.location || "",
+      count: 1,
+      names: new Set([show.venue]),
+      years: [show.date.slice(0, 4)],
+    });
+  }
+}
+const venueStats = [...venueMap.values()].sort(
+  (a, b) => b.count - a.count || a.name.localeCompare(b.name)
+);
+const maxVenueCount = venueStats[0]?.count || 1;
+
+// Compute song frequency across all DMB + Dave & Tim sets
+const songMap = new Map();
+let totalPlays = 0;
+let totalSets = 0;
+let dtSets = 0;
+
+for (const show of dmbShows) {
+  const yr = (show.date || "").slice(0, 4);
+  const isShowDT = (show.note || "").toLowerCase().includes("tim reynolds");
+
+  if (show.songs?.length) {
+    totalSets += 1;
+    if (isShowDT) dtSets += 1;
+    for (const title of show.songs) {
+      totalPlays += 1;
+      const entry = songMap.get(title) || { title, count: 0, years: [], hasDT: false };
+      entry.count += 1;
+      entry.years.push(isShowDT ? `${yr} (D&T)` : yr);
+      if (isShowDT) entry.hasDT = true;
+      songMap.set(title, entry);
+    }
+  }
+
+  if (show.daveAndTimSet?.songs?.length) {
+    totalSets += 1;
+    dtSets += 1;
+    for (const title of show.daveAndTimSet.songs) {
+      totalPlays += 1;
+      const entry = songMap.get(title) || { title, count: 0, years: [], hasDT: false };
+      entry.count += 1;
+      entry.years.push(`${yr} (D&T)`);
+      entry.hasDT = true;
+      songMap.set(title, entry);
+    }
+  }
+}
+
+const songStats = [...songMap.values()].sort(
+  (a, b) => b.count - a.count || a.title.localeCompare(b.title)
+);
+
+const venueRowsHtml = venueStats
+  .map((v) => {
+    const pct = Math.round((v.count / maxVenueCount) * 100);
+    const aliasList = [...v.names].filter((n) => n !== v.name);
+    const subBits = [v.location];
+    if (aliasList.length) {
+      subBits.push(`also billed as ${aliasList.join(", ")}`);
+    }
+    return `        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">${esc(v.name)}</span>
+            <span class="venue-count">${v.count} ${v.count === 1 ? "show" : "shows"}</span>
+          </div>
+          <div class="venue-sub">${esc(subBits.join(" · "))}</div>
+          <div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div>
+        </div>`;
+  })
+  .join("\n");
+
+const songRowsHtml = songStats
+  .map((s) => {
+    const yearsStr = [...s.years].reverse().join(", ");
+    return `        <div class="song-row" data-title="${esc(s.title.toLowerCase())}" data-count="${s.count}" data-alpha="${esc(s.title.toLowerCase())}">
+          <div class="song-info">
+            <div class="song-title"><span>${esc(s.title)}</span>${s.hasDT ? '<span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span>' : ""}</div>
+            <div class="song-years" title="${esc(yearsStr)}">${esc(yearsStr)}</div>
+          </div>
+          <span class="song-count">${s.count}&times;</span>
+        </div>`;
+  })
+  .join("\n");
 
 const otherSectionHtml = otherShows.length
   ? `
@@ -1223,24 +1560,103 @@ ${otherShows.map((s) => renderTicketStub(s, s.artist || "")).join("\n")}
 `
   : "";
 
+const dmbFootnoteHtml = data.shows?.dmbFootnote
+  ? `      <p class="footnote">* ${esc(data.shows.dmbFootnote)}</p>`
+  : "";
+
 const showsBody = `
     <p class="page-intro">An inexhaustive log of concerts attended, pulled from overflowing ticket books and whatever stuck after tickets went digital.</p>
 
     <section id="dmb" aria-labelledby="dmb-heading">
       <div class="section-head">
         <h2 id="dmb-heading">Dave Matthews Band <span class="note">&middot; setlists via DMB Almanac</span></h2>
+        <div class="subnav">
+          <a href="#stubs">Stubs</a>
+          <a href="#venues">Venues</a>
+          <a href="#songs">Songs</a>
+        </div>
       </div>
 
       <div class="stats" aria-label="Dave Matthews Band summary">
         <div class="stat"><span class="stat-num">${dmbShows.length}</span><span class="stat-label">shows</span></div>
         ${yearSpan ? `<div class="stat"><span class="stat-num">${esc(yearSpan)}</span><span class="stat-label">span</span></div>` : ""}
+        <div class="stat"><span class="stat-num">${venueStats.length}</span><span class="stat-label">venues</span></div>
         ${dmbStates.size ? `<div class="stat"><span class="stat-num">${dmbStates.size}</span><span class="stat-label">states</span></div>` : ""}
+        ${songStats.length ? `<div class="stat"><span class="stat-num">${songStats.length}</span><span class="stat-label">unique songs</span></div>` : ""}
+        ${totalPlays ? `<div class="stat"><span class="stat-num">${totalPlays}</span><span class="stat-label">total plays</span></div>` : ""}
       </div>
 
-      <div class="stubs">
+      <div id="stubs" class="stubs">
 ${dmbShows.map((s) => renderTicketStub(s, "Dave Matthews Band")).join("\n")}
       </div>
+${dmbFootnoteHtml}
     </section>
+
+    <section id="venues" aria-labelledby="venues-heading">
+      <div class="section-head">
+        <h2 id="venues-heading">Venues <span class="note">&middot; ${venueStats.length} physical venues (renamed sponsors merged)</span></h2>
+      </div>
+      <div class="venue-list">
+${venueRowsHtml}
+      </div>
+    </section>
+
+    <section id="songs" aria-labelledby="songs-heading">
+      <div class="section-head">
+        <h2 id="songs-heading">Songs Heard Live <span class="note">&middot; ${songStats.length} unique across ${totalSets} sets (${totalSets - dtSets} DMB + ${dtSets} Dave &amp; Tim)</span></h2>
+      </div>
+      <div class="song-controls">
+        <input id="song-filter" class="song-search" type="search" placeholder="Filter ${songStats.length} songs..." aria-label="Filter songs">
+        <div class="sort-group" role="group" aria-label="Sort songs">
+          <button type="button" class="sort-btn" data-sort="count" aria-pressed="true">Most played</button>
+          <button type="button" class="sort-btn" data-sort="alpha" aria-pressed="false">A&ndash;Z</button>
+        </div>
+      </div>
+      <div id="song-grid" class="song-grid">
+${songRowsHtml}
+        <div id="song-empty" class="song-empty">No matching songs.</div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const grid = document.getElementById("song-grid");
+        const input = document.getElementById("song-filter");
+        const empty = document.getElementById("song-empty");
+        const buttons = document.querySelectorAll(".sort-btn");
+        if (!grid || !input) return;
+        const rows = Array.from(grid.querySelectorAll(".song-row"));
+
+        const applyFilter = () => {
+          const q = input.value.trim().toLowerCase();
+          let visible = 0;
+          for (const row of rows) {
+            const match = !q || row.dataset.title.includes(q);
+            row.style.display = match ? "" : "none";
+            if (match) visible++;
+          }
+          empty.style.display = visible ? "none" : "block";
+        };
+
+        const applySort = (mode) => {
+          rows.sort((a, b) => {
+            if (mode === "alpha") {
+              return a.dataset.alpha.localeCompare(b.dataset.alpha);
+            }
+            return Number(b.dataset.count) - Number(a.dataset.count) || a.dataset.alpha.localeCompare(b.dataset.alpha);
+          });
+          for (const row of rows) grid.insertBefore(row, empty);
+          for (const btn of buttons) {
+            btn.setAttribute("aria-pressed", String(btn.dataset.sort === mode));
+          }
+        };
+
+        input.addEventListener("input", applyFilter);
+        for (const btn of buttons) {
+          btn.addEventListener("click", () => applySort(btn.dataset.sort));
+        }
+      })();
+    </script>
 ${otherSectionHtml}`;
 
 const showsDir = resolve(root, "shows");

@@ -434,6 +434,13 @@
       margin-top: 0.05rem;
     }
 
+    .tear-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
     .tear-link {
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
       font-size: 10.5px;
@@ -449,10 +456,17 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
 
+    .tear-link-sub {
+      font-size: 9.5px;
+      padding: 0.24rem 0.52rem;
+      opacity: 0.88;
+    }
+
     .tear-link:hover {
       background: var(--accent);
       color: var(--accent-fg);
       border-color: transparent;
+      opacity: 1;
     }
 
     /* ---------- DIGITAL PASS (2023-2024 MSG) ---------- */
@@ -675,6 +689,225 @@
       .tear-yr {
         font-size: 0.95rem;
       }
+
+      .tear-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+    }
+
+    /* ---------- SUBNAV, FOOTNOTE, VENUES & SONGS ---------- */
+    .subnav {
+      display: flex;
+      gap: 1rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .subnav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .subnav a:hover {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footnote {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 1.25rem 0 0;
+      padding-left: 0.25rem;
+    }
+
+    .venue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .venue-row {
+      padding: 0.8rem 1rem;
+      background: var(--card-bg);
+      border-radius: 9px;
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+    }
+
+    .venue-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .venue-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .venue-count {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    .venue-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .bar-track {
+      height: 5px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.55rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--fg);
+      opacity: 0.65;
+      border-radius: 999px;
+    }
+
+    .song-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .song-search {
+      flex: 1 1 13rem;
+      max-width: 20rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--ring);
+      background: var(--card-bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .song-search:focus {
+      border-color: var(--muted);
+    }
+
+    .sort-group {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 0.2rem;
+      border-radius: 8px;
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+    }
+
+    .sort-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sort-btn[aria-pressed="true"] {
+      background: var(--card-bg);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 1.25rem;
+    }
+
+    .song-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .song-info {
+      min-width: 0;
+    }
+
+    .song-title {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .dt-tag {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .song-years {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 0.1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-count {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--fg);
+      background: var(--surface);
+      padding: 0.15rem 0.48rem;
+      border-radius: 999px;
+      min-width: 2.1rem;
+      text-align: center;
+    }
+
+    .song-empty {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0.75rem 0;
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .song-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
   </style>
@@ -695,15 +928,23 @@
     <section id="dmb" aria-labelledby="dmb-heading">
       <div class="section-head">
         <h2 id="dmb-heading">Dave Matthews Band <span class="note">&middot; setlists via DMB Almanac</span></h2>
+        <div class="subnav">
+          <a href="#stubs">Stubs</a>
+          <a href="#venues">Venues</a>
+          <a href="#songs">Songs</a>
+        </div>
       </div>
 
       <div class="stats" aria-label="Dave Matthews Band summary">
         <div class="stat"><span class="stat-num">20</span><span class="stat-label">shows</span></div>
         <div class="stat"><span class="stat-num">1998–2024</span><span class="stat-label">span</span></div>
+        <div class="stat"><span class="stat-num">9</span><span class="stat-label">venues</span></div>
         <div class="stat"><span class="stat-num">5</span><span class="stat-label">states</span></div>
+        <div class="stat"><span class="stat-num">149</span><span class="stat-label">unique songs</span></div>
+        <div class="stat"><span class="stat-num">407</span><span class="stat-label">total plays</span></div>
       </div>
 
-      <div class="stubs">
+      <div id="stubs" class="stubs">
         <article class="ticket theme-msg-digital ticket-digital">
           <div class="ticket-nfc" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -734,7 +975,10 @@
               <span class="tear-md">NOV 22</span>
               <span class="tear-yr">2024</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453092246&amp;tid=8184&amp;where=2024" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453092246&amp;tid=8184&amp;where=2024" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-msg-digital ticket-digital">
@@ -767,7 +1011,10 @@
               <span class="tear-md">NOV 17</span>
               <span class="tear-yr">2023</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453091070&amp;tid=8178&amp;where=2023" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453091070&amp;tid=8178&amp;where=2023" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-jones-beach ticket-paper">
@@ -796,7 +1043,10 @@
               <span class="tear-md">JUL 17</span>
               <span class="tear-yr">2019</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453086598&amp;tid=7160&amp;where=2019" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453086598&amp;tid=7160&amp;where=2019" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-jones-beach ticket-paper">
@@ -825,7 +1075,10 @@
               <span class="tear-md">JUL 17</span>
               <span class="tear-yr">2018</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453079505&amp;tid=6156&amp;where=2018" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453079505&amp;tid=6156&amp;where=2018" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-jones-beach-acoustic ticket-paper">
@@ -854,7 +1107,10 @@
               <span class="tear-md">JUN 06</span>
               <span class="tear-yr">2017</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453071417&amp;tid=5154&amp;where=2017" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453071417&amp;tid=5154&amp;where=2017" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-jones-beach ticket-paper">
@@ -883,7 +1139,10 @@
               <span class="tear-md">JUN 21</span>
               <span class="tear-yr">2016</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453065410&amp;tid=2154&amp;where=2016" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453065410&amp;tid=2154&amp;where=2016" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-jones-beach ticket-paper">
@@ -912,7 +1171,10 @@
               <span class="tear-md">JUN 09</span>
               <span class="tear-yr">2015</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453060218&amp;tid=128&amp;where=2015" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453060218&amp;tid=128&amp;where=2015" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-camden-susquehanna ticket-paper">
@@ -941,7 +1203,10 @@
               <span class="tear-md">JUN 14</span>
               <span class="tear-yr">2014</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453057166&amp;tid=125&amp;where=2014" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453057166&amp;tid=125&amp;where=2014" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-spac-2013 ticket-paper">
@@ -970,7 +1235,10 @@
               <span class="tear-md">MAY 26</span>
               <span class="tear-yr">2013</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453057086&amp;tid=120&amp;where=2013" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453057086&amp;tid=120&amp;where=2013" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-hartford-comcast ticket-paper">
@@ -999,7 +1267,10 @@
               <span class="tear-md">MAY 26</span>
               <span class="tear-yr">2012</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056979&amp;tid=117&amp;where=2012" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056979&amp;tid=117&amp;where=2012" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-caravan-2011 ticket-paper">
@@ -1028,7 +1299,10 @@
               <span class="tear-md">SEP 18</span>
               <span class="tear-yr">2011</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056956&amp;tid=115&amp;where=2011" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056956&amp;tid=115&amp;where=2011" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              <a class="tear-link tear-link-sub" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056960&amp;tid=114&amp;where=2011" target="_blank" rel="noopener noreferrer">Dave &amp; Tim <span aria-hidden="true">&#8599;</span></a>
+            </div>
           </div>
         </article>
         <article class="ticket theme-hartford-comcast ticket-paper">
@@ -1057,7 +1331,10 @@
               <span class="tear-md">MAY 28</span>
               <span class="tear-yr">2010</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056760&amp;tid=110&amp;where=2010" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056760&amp;tid=110&amp;where=2010" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-hartford-comcast ticket-paper">
@@ -1086,7 +1363,10 @@
               <span class="tear-md">JUN 06</span>
               <span class="tear-yr">2009</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056644&amp;tid=106&amp;where=2009" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056644&amp;tid=106&amp;where=2009" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-hartford-dodge ticket-paper">
@@ -1115,7 +1395,10 @@
               <span class="tear-md">JUN 14</span>
               <span class="tear-yr">2008</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056548&amp;tid=98&amp;where=2008" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056548&amp;tid=98&amp;where=2008" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-phoenix-cricket ticket-paper">
@@ -1144,7 +1427,10 @@
               <span class="tear-md">SEP 25</span>
               <span class="tear-yr">2007</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056497&amp;tid=96&amp;where=2007" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056497&amp;tid=96&amp;where=2007" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-hartford-dodge ticket-paper">
@@ -1173,7 +1459,10 @@
               <span class="tear-md">JUL 29</span>
               <span class="tear-yr">2006</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056289&amp;tid=87&amp;where=2006" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056289&amp;tid=87&amp;where=2006" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-tweeter-mansfield ticket-paper">
@@ -1202,7 +1491,10 @@
               <span class="tear-md">JUL 09</span>
               <span class="tear-yr">2005</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056214&amp;tid=83&amp;where=2005" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056214&amp;tid=83&amp;where=2005" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-hartford-meadows ticket-paper">
@@ -1231,7 +1523,10 @@
               <span class="tear-md">JUL 17</span>
               <span class="tear-yr">2004</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056095&amp;tid=80&amp;where=2004" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056095&amp;tid=80&amp;where=2004" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-tweeter-camden ticket-paper">
@@ -1260,7 +1555,10 @@
               <span class="tear-md">SEP 06</span>
               <span class="tear-yr">2003</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056009&amp;tid=72&amp;where=2003" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453056009&amp;tid=72&amp;where=2003" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
         <article class="ticket theme-giants-1998 ticket-paper">
@@ -1289,11 +1587,1194 @@
               <span class="tear-md">JUN 07</span>
               <span class="tear-yr">1998</span>
             </div>
-            <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453054709&amp;tid=19&amp;where=1998" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+            <div class="tear-links">
+              <a class="tear-link" href="https://dmbalmanac.com/TourShowSet.aspx?id=453054709&amp;tid=19&amp;where=1998" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>
+              
+            </div>
           </div>
         </article>
       </div>
+      <p class="footnote">* All shows attended with Dan Fisher except 2007 (Phoenix, AZ) and 2013 (Saratoga Springs, NY).</p>
     </section>
+
+    <section id="venues" aria-labelledby="venues-heading">
+      <div class="section-head">
+        <h2 id="venues-heading">Venues <span class="note">&middot; 9 physical venues (renamed sponsors merged)</span></h2>
+      </div>
+      <div class="venue-list">
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Hartford Amphitheatre (The Meadows)</span>
+            <span class="venue-count">6 shows</span>
+          </div>
+          <div class="venue-sub">Hartford, CT · also billed as Comcast Theatre, New England Dodge Music Center, ctnow.com Meadows Music Theatre</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Jones Beach Theater</span>
+            <span class="venue-count">5 shows</span>
+          </div>
+          <div class="venue-sub">Wantagh, NY · also billed as Northwell Health at Jones Beach Theater, Nikon at Jones Beach Theater</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 83%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Camden Waterfront Amphitheatre</span>
+            <span class="venue-count">2 shows</span>
+          </div>
+          <div class="venue-sub">Camden, NJ · also billed as Susquehanna Bank Center, Tweeter Center at the Waterfront</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 33%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Madison Square Garden</span>
+            <span class="venue-count">2 shows</span>
+          </div>
+          <div class="venue-sub">New York, NY</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 33%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Cricket Pavilion</span>
+            <span class="venue-count">1 show</span>
+          </div>
+          <div class="venue-sub">Phoenix, AZ</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Giants Stadium</span>
+            <span class="venue-count">1 show</span>
+          </div>
+          <div class="venue-sub">East Rutherford, NJ</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Mansfield Amphitheatre (Great Woods)</span>
+            <span class="venue-count">1 show</span>
+          </div>
+          <div class="venue-sub">Mansfield, MA · also billed as Tweeter Center for the Performing Arts</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Randall's Island Park</span>
+            <span class="venue-count">1 show</span>
+          </div>
+          <div class="venue-sub">New York, NY · also billed as Randall's Island Park (DMB Caravan)</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
+        </div>
+        <div class="venue-row">
+          <div class="venue-top">
+            <span class="venue-name">Saratoga Performing Arts Center</span>
+            <span class="venue-count">1 show</span>
+          </div>
+          <div class="venue-sub">Saratoga Springs, NY</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="songs" aria-labelledby="songs-heading">
+      <div class="section-head">
+        <h2 id="songs-heading">Songs Heard Live <span class="note">&middot; 149 unique across 21 sets (19 DMB + 2 Dave &amp; Tim)</span></h2>
+      </div>
+      <div class="song-controls">
+        <input id="song-filter" class="song-search" type="search" placeholder="Filter 149 songs..." aria-label="Filter songs">
+        <div class="sort-group" role="group" aria-label="Sort songs">
+          <button type="button" class="sort-btn" data-sort="count" aria-pressed="true">Most played</button>
+          <button type="button" class="sort-btn" data-sort="alpha" aria-pressed="false">A&ndash;Z</button>
+        </div>
+      </div>
+      <div id="song-grid" class="song-grid">
+        <div class="song-row" data-title="ants marching" data-count="10" data-alpha="ants marching">
+          <div class="song-info">
+            <div class="song-title"><span>Ants Marching</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2003, 2004, 2007, 2009, 2010, 2011, 2013, 2016, 2017 (D&amp;T), 2018">2003, 2004, 2007, 2009, 2010, 2011, 2013, 2016, 2017 (D&amp;T), 2018</div>
+          </div>
+          <span class="song-count">10&times;</span>
+        </div>
+        <div class="song-row" data-title="#41" data-count="9" data-alpha="#41">
+          <div class="song-info">
+            <div class="song-title"><span>#41</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2006, 2008, 2009, 2010, 2012, 2014, 2015, 2017 (D&amp;T), 2023">2006, 2008, 2009, 2010, 2012, 2014, 2015, 2017 (D&amp;T), 2023</div>
+          </div>
+          <span class="song-count">9&times;</span>
+        </div>
+        <div class="song-row" data-title="don't drink the water" data-count="9" data-alpha="don't drink the water">
+          <div class="song-info">
+            <div class="song-title"><span>Don't Drink the Water</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2003, 2005, 2011, 2012, 2016, 2017 (D&amp;T), 2018, 2024">1998, 2003, 2005, 2011, 2012, 2016, 2017 (D&amp;T), 2018, 2024</div>
+          </div>
+          <span class="song-count">9&times;</span>
+        </div>
+        <div class="song-row" data-title="jimi thing" data-count="9" data-alpha="jimi thing">
+          <div class="song-info">
+            <div class="song-title"><span>Jimi Thing</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2004, 2009, 2011, 2014, 2015, 2017 (D&amp;T), 2018, 2023">1998, 2004, 2009, 2011, 2014, 2015, 2017 (D&amp;T), 2018, 2023</div>
+          </div>
+          <span class="song-count">9&times;</span>
+        </div>
+        <div class="song-row" data-title="dancing nancies" data-count="8" data-alpha="dancing nancies">
+          <div class="song-info">
+            <div class="song-title"><span>Dancing Nancies</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2003, 2007, 2008, 2010, 2011 (D&amp;T), 2012, 2015, 2024">2003, 2007, 2008, 2010, 2011 (D&amp;T), 2012, 2015, 2024</div>
+          </div>
+          <span class="song-count">8&times;</span>
+        </div>
+        <div class="song-row" data-title="rapunzel" data-count="8" data-alpha="rapunzel">
+          <div class="song-info">
+            <div class="song-title"><span>Rapunzel</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2004, 2005, 2006, 2008, 2017 (D&amp;T), 2018, 2023">1998, 2004, 2005, 2006, 2008, 2017 (D&amp;T), 2018, 2023</div>
+          </div>
+          <span class="song-count">8&times;</span>
+        </div>
+        <div class="song-row" data-title="you might die trying" data-count="8" data-alpha="you might die trying">
+          <div class="song-info">
+            <div class="song-title"><span>You Might Die Trying</span></div>
+            <div class="song-years" title="2005, 2007, 2010, 2011, 2012, 2013, 2016, 2019">2005, 2007, 2010, 2011, 2012, 2013, 2016, 2019</div>
+          </div>
+          <span class="song-count">8&times;</span>
+        </div>
+        <div class="song-row" data-title="crash into me" data-count="7" data-alpha="crash into me">
+          <div class="song-info">
+            <div class="song-title"><span>Crash Into Me</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2004, 2006, 2008, 2014, 2016, 2017 (D&amp;T)">1998, 2004, 2006, 2008, 2014, 2016, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">7&times;</span>
+        </div>
+        <div class="song-row" data-title="grey street" data-count="7" data-alpha="grey street">
+          <div class="song-info">
+            <div class="song-title"><span>Grey Street</span></div>
+            <div class="song-years" title="2004, 2007, 2008, 2010, 2014, 2015, 2016">2004, 2007, 2008, 2010, 2014, 2015, 2016</div>
+          </div>
+          <span class="song-count">7&times;</span>
+        </div>
+        <div class="song-row" data-title="so damn lucky" data-count="7" data-alpha="so damn lucky">
+          <div class="song-info">
+            <div class="song-title"><span>So Damn Lucky</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2008, 2009, 2011 (D&amp;T), 2014, 2015, 2017 (D&amp;T), 2023">2008, 2009, 2011 (D&amp;T), 2014, 2015, 2017 (D&amp;T), 2023</div>
+          </div>
+          <span class="song-count">7&times;</span>
+        </div>
+        <div class="song-row" data-title="too much" data-count="7" data-alpha="too much">
+          <div class="song-info">
+            <div class="song-title"><span>Too Much</span></div>
+            <div class="song-years" title="1998, 2004, 2006, 2008, 2010, 2012, 2019">1998, 2004, 2006, 2008, 2010, 2012, 2019</div>
+          </div>
+          <span class="song-count">7&times;</span>
+        </div>
+        <div class="song-row" data-title="tripping billies" data-count="7" data-alpha="tripping billies">
+          <div class="song-info">
+            <div class="song-title"><span>Tripping Billies</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2003, 2008, 2012, 2013, 2017 (D&amp;T), 2024">1998, 2003, 2008, 2012, 2013, 2017 (D&amp;T), 2024</div>
+          </div>
+          <span class="song-count">7&times;</span>
+        </div>
+        <div class="song-row" data-title="two step" data-count="7" data-alpha="two step">
+          <div class="song-info">
+            <div class="song-title"><span>Two Step</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2009, 2012, 2013, 2014, 2015, 2017 (D&amp;T)">1998, 2009, 2012, 2013, 2014, 2015, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">7&times;</span>
+        </div>
+        <div class="song-row" data-title="warehouse" data-count="7" data-alpha="warehouse">
+          <div class="song-info">
+            <div class="song-title"><span>Warehouse</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2004, 2007, 2011, 2015, 2017 (D&amp;T), 2023, 2024">2004, 2007, 2011, 2015, 2017 (D&amp;T), 2023, 2024</div>
+          </div>
+          <span class="song-count">7&times;</span>
+        </div>
+        <div class="song-row" data-title="all along the watchtower" data-count="6" data-alpha="all along the watchtower">
+          <div class="song-info">
+            <div class="song-title"><span>All Along the Watchtower</span></div>
+            <div class="song-years" title="1998, 2003, 2004, 2009, 2016, 2023">1998, 2003, 2004, 2009, 2016, 2023</div>
+          </div>
+          <span class="song-count">6&times;</span>
+        </div>
+        <div class="song-row" data-title="anyone seen the bridge" data-count="6" data-alpha="anyone seen the bridge">
+          <div class="song-info">
+            <div class="song-title"><span>Anyone Seen the Bridge</span></div>
+            <div class="song-years" title="1998, 2006, 2008, 2009, 2012, 2019">1998, 2006, 2008, 2009, 2012, 2019</div>
+          </div>
+          <span class="song-count">6&times;</span>
+        </div>
+        <div class="song-row" data-title="crush" data-count="6" data-alpha="crush">
+          <div class="song-info">
+            <div class="song-title"><span>Crush</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2003, 2005, 2016, 2017 (D&amp;T), 2024">1998, 2003, 2005, 2016, 2017 (D&amp;T), 2024</div>
+          </div>
+          <span class="song-count">6&times;</span>
+        </div>
+        <div class="song-row" data-title="digging a ditch" data-count="6" data-alpha="digging a ditch">
+          <div class="song-info">
+            <div class="song-title"><span>Digging a Ditch</span></div>
+            <div class="song-years" title="2006, 2011, 2015, 2016, 2018, 2024">2006, 2011, 2015, 2016, 2018, 2024</div>
+          </div>
+          <span class="song-count">6&times;</span>
+        </div>
+        <div class="song-row" data-title="pantala naga pampa" data-count="6" data-alpha="pantala naga pampa">
+          <div class="song-info">
+            <div class="song-title"><span>Pantala Naga Pampa</span></div>
+            <div class="song-years" title="1998, 2004, 2006, 2008, 2018, 2023">1998, 2004, 2006, 2008, 2018, 2023</div>
+          </div>
+          <span class="song-count">6&times;</span>
+        </div>
+        <div class="song-row" data-title="so much to say" data-count="6" data-alpha="so much to say">
+          <div class="song-info">
+            <div class="song-title"><span>So Much to Say</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2004, 2006, 2008, 2012, 2017 (D&amp;T)">1998, 2004, 2006, 2008, 2012, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">6&times;</span>
+        </div>
+        <div class="song-row" data-title="what would you say" data-count="6" data-alpha="what would you say">
+          <div class="song-info">
+            <div class="song-title"><span>What Would You Say</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2007, 2012, 2015, 2017 (D&amp;T), 2018, 2024">2007, 2012, 2015, 2017 (D&amp;T), 2018, 2024</div>
+          </div>
+          <span class="song-count">6&times;</span>
+        </div>
+        <div class="song-row" data-title="corn bread" data-count="5" data-alpha="corn bread">
+          <div class="song-info">
+            <div class="song-title"><span>Corn Bread</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2007, 2008, 2011, 2014, 2017 (D&amp;T)">2007, 2008, 2011, 2014, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="funny the way it is" data-count="5" data-alpha="funny the way it is">
+          <div class="song-info">
+            <div class="song-title"><span>Funny the Way It Is</span></div>
+            <div class="song-years" title="2009, 2010, 2012, 2014, 2018">2009, 2010, 2012, 2014, 2018</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="granny" data-count="5" data-alpha="granny">
+          <div class="song-info">
+            <div class="song-title"><span>Granny</span></div>
+            <div class="song-years" title="2008, 2013, 2014, 2016, 2018">2008, 2013, 2014, 2016, 2018</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="gravedigger" data-count="5" data-alpha="gravedigger">
+          <div class="song-info">
+            <div class="song-title"><span>Gravedigger</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2007, 2008, 2013, 2016, 2017 (D&amp;T)">2007, 2008, 2013, 2016, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="lie in our graves" data-count="5" data-alpha="lie in our graves">
+          <div class="song-info">
+            <div class="song-title"><span>Lie in Our Graves</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2005, 2012, 2014, 2017 (D&amp;T), 2023">2005, 2012, 2014, 2017 (D&amp;T), 2023</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="pig" data-count="5" data-alpha="pig">
+          <div class="song-info">
+            <div class="song-title"><span>Pig</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="1998, 2007, 2009, 2017 (D&amp;T), 2023">1998, 2007, 2009, 2017 (D&amp;T), 2023</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="spaceman" data-count="5" data-alpha="spaceman">
+          <div class="song-info">
+            <div class="song-title"><span>Spaceman</span></div>
+            <div class="song-years" title="2009, 2010, 2014, 2023, 2024">2009, 2010, 2014, 2023, 2024</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="you &amp; me" data-count="5" data-alpha="you &amp; me">
+          <div class="song-info">
+            <div class="song-title"><span>You &amp; Me</span></div>
+            <div class="song-years" title="2009, 2010, 2012, 2013, 2018">2009, 2010, 2012, 2013, 2018</div>
+          </div>
+          <span class="song-count">5&times;</span>
+        </div>
+        <div class="song-row" data-title="can't stop" data-count="4" data-alpha="can't stop">
+          <div class="song-info">
+            <div class="song-title"><span>Can't Stop</span></div>
+            <div class="song-years" title="2006, 2008, 2013, 2018">2006, 2008, 2013, 2018</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="halloween" data-count="4" data-alpha="halloween">
+          <div class="song-info">
+            <div class="song-title"><span>Halloween</span></div>
+            <div class="song-years" title="2011, 2012, 2013, 2015">2011, 2012, 2013, 2015</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="old dirt hill" data-count="4" data-alpha="old dirt hill">
+          <div class="song-info">
+            <div class="song-title"><span>Old Dirt Hill</span></div>
+            <div class="song-years" title="2005, 2015, 2023, 2024">2005, 2015, 2023, 2024</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="satellite" data-count="4" data-alpha="satellite">
+          <div class="song-info">
+            <div class="song-title"><span>Satellite</span></div>
+            <div class="song-years" title="2003, 2010, 2011, 2015">2003, 2010, 2011, 2015</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="seven" data-count="4" data-alpha="seven">
+          <div class="song-info">
+            <div class="song-title"><span>Seven</span></div>
+            <div class="song-years" title="2010, 2013, 2016, 2018">2010, 2013, 2016, 2018</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="squirm" data-count="4" data-alpha="squirm">
+          <div class="song-info">
+            <div class="song-title"><span>Squirm</span></div>
+            <div class="song-years" title="2009, 2011, 2013, 2015">2009, 2011, 2013, 2015</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="stay (wasting time)" data-count="4" data-alpha="stay (wasting time)">
+          <div class="song-info">
+            <div class="song-title"><span>Stay (Wasting Time)</span></div>
+            <div class="song-years" title="1998, 2003, 2007, 2018">1998, 2003, 2007, 2018</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="why i am" data-count="4" data-alpha="why i am">
+          <div class="song-info">
+            <div class="song-title"><span>Why I Am</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2009, 2016, 2017 (D&amp;T), 2024">2009, 2016, 2017 (D&amp;T), 2024</div>
+          </div>
+          <span class="song-count">4&times;</span>
+        </div>
+        <div class="song-row" data-title="bartender" data-count="3" data-alpha="bartender">
+          <div class="song-info">
+            <div class="song-title"><span>Bartender</span></div>
+            <div class="song-years" title="2003, 2008, 2014">2003, 2008, 2014</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="eh hee" data-count="3" data-alpha="eh hee">
+          <div class="song-info">
+            <div class="song-title"><span>Eh Hee</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2007, 2011 (D&amp;T), 2012">2007, 2011 (D&amp;T), 2012</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="everyday" data-count="3" data-alpha="everyday">
+          <div class="song-info">
+            <div class="song-title"><span>Everyday</span></div>
+            <div class="song-years" title="2005, 2007, 2019">2005, 2007, 2019</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="fool to think" data-count="3" data-alpha="fool to think">
+          <div class="song-info">
+            <div class="song-title"><span>Fool to Think</span></div>
+            <div class="song-years" title="2003, 2004, 2007">2003, 2004, 2007</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="jtr" data-count="3" data-alpha="jtr">
+          <div class="song-info">
+            <div class="song-title"><span>JTR</span></div>
+            <div class="song-years" title="2010, 2013, 2018">2010, 2013, 2018</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="little red bird" data-count="3" data-alpha="little red bird">
+          <div class="song-info">
+            <div class="song-title"><span>Little Red Bird</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2011 (D&amp;T), 2012, 2015">2011 (D&amp;T), 2012, 2015</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="louisiana bayou" data-count="3" data-alpha="louisiana bayou">
+          <div class="song-info">
+            <div class="song-title"><span>Louisiana Bayou</span></div>
+            <div class="song-years" title="2006, 2007, 2018">2006, 2007, 2018</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="minarets" data-count="3" data-alpha="minarets">
+          <div class="song-info">
+            <div class="song-title"><span>Minarets</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2014, 2015, 2017 (D&amp;T)">2014, 2015, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="one sweet world" data-count="3" data-alpha="one sweet world">
+          <div class="song-info">
+            <div class="song-title"><span>One Sweet World</span></div>
+            <div class="song-years" title="2013, 2016, 2018">2013, 2016, 2018</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="out of my hands" data-count="3" data-alpha="out of my hands">
+          <div class="song-info">
+            <div class="song-title"><span>Out of My Hands</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2011, 2015, 2017 (D&amp;T)">2011, 2015, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="recently" data-count="3" data-alpha="recently">
+          <div class="song-info">
+            <div class="song-title"><span>Recently</span></div>
+            <div class="song-years" title="1998, 2013, 2015">1998, 2013, 2015</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="rooftop" data-count="3" data-alpha="rooftop">
+          <div class="song-info">
+            <div class="song-title"><span>Rooftop</span></div>
+            <div class="song-years" title="2016, 2019, 2024">2016, 2019, 2024</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="samurai cop (oh joy begin)" data-count="3" data-alpha="samurai cop (oh joy begin)">
+          <div class="song-info">
+            <div class="song-title"><span>Samurai Cop (Oh Joy Begin)</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2016, 2017 (D&amp;T), 2018">2016, 2017 (D&amp;T), 2018</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="save me" data-count="3" data-alpha="save me">
+          <div class="song-info">
+            <div class="song-title"><span>Save Me</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2011 (D&amp;T), 2012, 2014">2011 (D&amp;T), 2012, 2014</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="say goodbye" data-count="3" data-alpha="say goodbye">
+          <div class="song-info">
+            <div class="song-title"><span>Say Goodbye</span></div>
+            <div class="song-years" title="2005, 2006, 2014">2005, 2006, 2014</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="sister" data-count="3" data-alpha="sister">
+          <div class="song-info">
+            <div class="song-title"><span>Sister</span></div>
+            <div class="song-years" title="2006, 2011, 2015">2006, 2011, 2015</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="when the world ends" data-count="3" data-alpha="when the world ends">
+          <div class="song-info">
+            <div class="song-title"><span>When the World Ends</span></div>
+            <div class="song-years" title="2006, 2015, 2024">2006, 2015, 2024</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="write a song" data-count="3" data-alpha="write a song">
+          <div class="song-info">
+            <div class="song-title"><span>Write a Song</span></div>
+            <div class="song-years" title="2011, 2014, 2019">2011, 2014, 2019</div>
+          </div>
+          <span class="song-count">3&times;</span>
+        </div>
+        <div class="song-row" data-title="#27" data-count="2" data-alpha="#27">
+          <div class="song-info">
+            <div class="song-title"><span>#27</span></div>
+            <div class="song-years" title="2007, 2008">2007, 2008</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="alligator pie" data-count="2" data-alpha="alligator pie">
+          <div class="song-info">
+            <div class="song-title"><span>Alligator Pie</span></div>
+            <div class="song-years" title="2009, 2011">2009, 2011</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="american baby" data-count="2" data-alpha="american baby">
+          <div class="song-info">
+            <div class="song-title"><span>American Baby</span></div>
+            <div class="song-years" title="2005, 2011">2005, 2011</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="belly belly nice" data-count="2" data-alpha="belly belly nice">
+          <div class="song-info">
+            <div class="song-title"><span>Belly Belly Nice</span></div>
+            <div class="song-years" title="2014, 2015">2014, 2015</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="burning down the house" data-count="2" data-alpha="burning down the house">
+          <div class="song-info">
+            <div class="song-title"><span>Burning Down the House</span></div>
+            <div class="song-years" title="2009, 2011">2009, 2011</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="cry freedom" data-count="2" data-alpha="cry freedom">
+          <div class="song-info">
+            <div class="song-title"><span>Cry Freedom</span></div>
+            <div class="song-years" title="2004, 2023">2004, 2023</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="death on the high seas" data-count="2" data-alpha="death on the high seas">
+          <div class="song-info">
+            <div class="song-title"><span>Death on the High Seas</span></div>
+            <div class="song-years" title="2015, 2016">2015, 2016</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="dreamgirl" data-count="2" data-alpha="dreamgirl">
+          <div class="song-info">
+            <div class="song-title"><span>Dreamgirl</span></div>
+            <div class="song-years" title="2005, 2007">2005, 2007</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="drive in drive out" data-count="2" data-alpha="drive in drive out">
+          <div class="song-info">
+            <div class="song-title"><span>Drive In Drive Out</span></div>
+            <div class="song-years" title="2005, 2014">2005, 2014</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="good good time" data-count="2" data-alpha="good good time">
+          <div class="song-info">
+            <div class="song-title"><span>Good Good Time</span></div>
+            <div class="song-years" title="2004, 2014">2004, 2014</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="grace is gone" data-count="2" data-alpha="grace is gone">
+          <div class="song-info">
+            <div class="song-title"><span>Grace Is Gone</span></div>
+            <div class="song-years" title="2007, 2012">2007, 2012</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="hello again" data-count="2" data-alpha="hello again">
+          <div class="song-info">
+            <div class="song-title"><span>Hello Again</span></div>
+            <div class="song-years" title="2004, 2010">2004, 2010</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="help myself" data-count="2" data-alpha="help myself">
+          <div class="song-info">
+            <div class="song-title"><span>Help Myself</span></div>
+            <div class="song-years" title="2003, 2004">2003, 2004</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="here on out" data-count="2" data-alpha="here on out">
+          <div class="song-info">
+            <div class="song-title"><span>Here on Out</span></div>
+            <div class="song-years" title="2018, 2024">2018, 2024</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="hunger for the great light" data-count="2" data-alpha="hunger for the great light">
+          <div class="song-info">
+            <div class="song-title"><span>Hunger for the Great Light</span></div>
+            <div class="song-years" title="2005, 2018">2005, 2018</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="idea of you" data-count="2" data-alpha="idea of you">
+          <div class="song-info">
+            <div class="song-title"><span>Idea of You</span></div>
+            <div class="song-years" title="2006, 2007">2006, 2007</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="lying in the hands of god" data-count="2" data-alpha="lying in the hands of god">
+          <div class="song-info">
+            <div class="song-title"><span>Lying in the Hands of God</span></div>
+            <div class="song-years" title="2009, 2011">2009, 2011</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="madman's eyes" data-count="2" data-alpha="madman's eyes">
+          <div class="song-info">
+            <div class="song-title"><span>Madman's Eyes</span></div>
+            <div class="song-years" title="2023, 2024">2023, 2024</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="mercy" data-count="2" data-alpha="mercy">
+          <div class="song-info">
+            <div class="song-title"><span>Mercy</span></div>
+            <div class="song-years" title="2012, 2013">2012, 2013</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="oh" data-count="2" data-alpha="oh">
+          <div class="song-info">
+            <div class="song-title"><span>Oh</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2011 (D&amp;T), 2015">2011 (D&amp;T), 2015</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="pay for what you get" data-count="2" data-alpha="pay for what you get">
+          <div class="song-info">
+            <div class="song-title"><span>Pay for What You Get</span></div>
+            <div class="song-years" title="2008, 2014">2008, 2014</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="proudest monkey" data-count="2" data-alpha="proudest monkey">
+          <div class="song-info">
+            <div class="song-title"><span>Proudest Monkey</span></div>
+            <div class="song-years" title="2010, 2011">2010, 2011</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="rhyme &amp; reason" data-count="2" data-alpha="rhyme &amp; reason">
+          <div class="song-info">
+            <div class="song-title"><span>Rhyme &amp; Reason</span></div>
+            <div class="song-years" title="2004, 2018">2004, 2018</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="seek up" data-count="2" data-alpha="seek up">
+          <div class="song-info">
+            <div class="song-title"><span>Seek Up</span></div>
+            <div class="song-years" title="2006, 2016">2006, 2016</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="shake me like a monkey" data-count="2" data-alpha="shake me like a monkey">
+          <div class="song-info">
+            <div class="song-title"><span>Shake Me Like a Monkey</span></div>
+            <div class="song-years" title="2010, 2015">2010, 2015</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="she" data-count="2" data-alpha="she">
+          <div class="song-info">
+            <div class="song-title"><span>She</span></div>
+            <div class="song-years" title="2018, 2023">2018, 2023</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="stay or leave" data-count="2" data-alpha="stay or leave">
+          <div class="song-info">
+            <div class="song-title"><span>Stay or Leave</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2009, 2017 (D&amp;T)">2009, 2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="steady as we go" data-count="2" data-alpha="steady as we go">
+          <div class="song-info">
+            <div class="song-title"><span>Steady as We Go</span></div>
+            <div class="song-years" title="2005, 2006">2005, 2006</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="thank you (falettinme be mice elf agin)" data-count="2" data-alpha="thank you (falettinme be mice elf agin)">
+          <div class="song-info">
+            <div class="song-title"><span>Thank You (Falettinme Be Mice Elf Agin)</span></div>
+            <div class="song-years" title="2008, 2011">2008, 2011</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="the best of what's around" data-count="2" data-alpha="the best of what's around">
+          <div class="song-info">
+            <div class="song-title"><span>The Best of What's Around</span></div>
+            <div class="song-years" title="1998, 2023">1998, 2023</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="the maker" data-count="2" data-alpha="the maker">
+          <div class="song-info">
+            <div class="song-title"><span>The Maker</span></div>
+            <div class="song-years" title="2003, 2008">2003, 2008</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="the stone" data-count="2" data-alpha="the stone">
+          <div class="song-info">
+            <div class="song-title"><span>The Stone</span></div>
+            <div class="song-years" title="2003, 2011">2003, 2011</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="typical situation" data-count="2" data-alpha="typical situation">
+          <div class="song-info">
+            <div class="song-title"><span>Typical Situation</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2007, 2011 (D&amp;T)">2007, 2011 (D&amp;T)</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="what you are" data-count="2" data-alpha="what you are">
+          <div class="song-info">
+            <div class="song-title"><span>What You Are</span></div>
+            <div class="song-years" title="2005, 2008">2005, 2008</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="where are you going" data-count="2" data-alpha="where are you going">
+          <div class="song-info">
+            <div class="song-title"><span>Where Are You Going</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2003, 2011 (D&amp;T)">2003, 2011 (D&amp;T)</div>
+          </div>
+          <span class="song-count">2&times;</span>
+        </div>
+        <div class="song-row" data-title="#34" data-count="1" data-alpha="#34">
+          <div class="song-info">
+            <div class="song-title"><span>#34</span></div>
+            <div class="song-years" title="2005">2005</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="a dream so real" data-count="1" data-alpha="a dream so real">
+          <div class="song-info">
+            <div class="song-title"><span>A Dream So Real</span></div>
+            <div class="song-years" title="2007">2007</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="again and again" data-count="1" data-alpha="again and again">
+          <div class="song-info">
+            <div class="song-title"><span>Again and Again</span></div>
+            <div class="song-years" title="2018">2018</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="american baby intro" data-count="1" data-alpha="american baby intro">
+          <div class="song-info">
+            <div class="song-title"><span>American Baby Intro</span></div>
+            <div class="song-years" title="2011">2011</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="back to alexandra" data-count="1" data-alpha="back to alexandra">
+          <div class="song-info">
+            <div class="song-title"><span>Back to Alexandra</span></div>
+            <div class="song-years" title="1998">1998</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="beach ball" data-count="1" data-alpha="beach ball">
+          <div class="song-info">
+            <div class="song-title"><span>Beach Ball</span></div>
+            <div class="song-years" title="2012">2012</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="big eyed fish" data-count="1" data-alpha="big eyed fish">
+          <div class="song-info">
+            <div class="song-title"><span>Big Eyed Fish</span></div>
+            <div class="song-years" title="2013">2013</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="bismarck" data-count="1" data-alpha="bismarck">
+          <div class="song-info">
+            <div class="song-title"><span>Bismarck</span></div>
+            <div class="song-years" title="2016">2016</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="black and blue bird" data-count="1" data-alpha="black and blue bird">
+          <div class="song-info">
+            <div class="song-title"><span>Black and Blue Bird</span></div>
+            <div class="song-years" title="2015">2015</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="black water" data-count="1" data-alpha="black water">
+          <div class="song-info">
+            <div class="song-title"><span>Black Water</span></div>
+            <div class="song-years" title="2007">2007</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="bob law" data-count="1" data-alpha="bob law">
+          <div class="song-info">
+            <div class="song-title"><span>Bob Law</span></div>
+            <div class="song-years" title="2016">2016</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="break for it" data-count="1" data-alpha="break for it">
+          <div class="song-info">
+            <div class="song-title"><span>Break for It</span></div>
+            <div class="song-years" title="2010">2010</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="break free" data-count="1" data-alpha="break free">
+          <div class="song-info">
+            <div class="song-title"><span>Break Free</span></div>
+            <div class="song-years" title="2006">2006</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="brick house" data-count="1" data-alpha="brick house">
+          <div class="song-info">
+            <div class="song-title"><span>Brick House</span></div>
+            <div class="song-years" title="2023">2023</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="broken things" data-count="1" data-alpha="broken things">
+          <div class="song-info">
+            <div class="song-title"><span>Broken Things</span></div>
+            <div class="song-years" title="2013">2013</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="busted stuff" data-count="1" data-alpha="busted stuff">
+          <div class="song-info">
+            <div class="song-title"><span>Busted Stuff</span></div>
+            <div class="song-years" title="2010">2010</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="chatterbox" data-count="1" data-alpha="chatterbox">
+          <div class="song-info">
+            <div class="song-title"><span>Chatterbox</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2017 (D&amp;T)">2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="come on come on" data-count="1" data-alpha="come on come on">
+          <div class="song-info">
+            <div class="song-title"><span>Come On Come On</span></div>
+            <div class="song-years" title="2018">2018</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="come together" data-count="1" data-alpha="come together">
+          <div class="song-info">
+            <div class="song-title"><span>Come Together</span></div>
+            <div class="song-years" title="2023">2023</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="cortez the killer" data-count="1" data-alpha="cortez the killer">
+          <div class="song-info">
+            <div class="song-title"><span>Cortez the Killer</span></div>
+            <div class="song-years" title="2024">2024</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="crazy easy" data-count="1" data-alpha="crazy easy">
+          <div class="song-info">
+            <div class="song-title"><span>Crazy Easy</span></div>
+            <div class="song-years" title="2004">2004</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="do you remember" data-count="1" data-alpha="do you remember">
+          <div class="song-info">
+            <div class="song-title"><span>Do You Remember</span></div>
+            <div class="song-years" title="2019">2019</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="down by the river" data-count="1" data-alpha="down by the river">
+          <div class="song-info">
+            <div class="song-title"><span>Down by the River</span></div>
+            <div class="song-years" title="2024">2024</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="for the beauty of wynona" data-count="1" data-alpha="for the beauty of wynona">
+          <div class="song-info">
+            <div class="song-title"><span>For the Beauty of Wynona</span></div>
+            <div class="song-years" title="1998">1998</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="gaucho" data-count="1" data-alpha="gaucho">
+          <div class="song-info">
+            <div class="song-title"><span>Gaucho</span></div>
+            <div class="song-years" title="2013">2013</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="i did it" data-count="1" data-alpha="i did it">
+          <div class="song-info">
+            <div class="song-title"><span>I Did It</span></div>
+            <div class="song-years" title="2004">2004</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="i'll back you up" data-count="1" data-alpha="i'll back you up">
+          <div class="song-info">
+            <div class="song-title"><span>I'll Back You Up</span></div>
+            <div class="song-years" title="2024">2024</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="if i had it all" data-count="1" data-alpha="if i had it all">
+          <div class="song-info">
+            <div class="song-title"><span>If I Had It All</span></div>
+            <div class="song-years" title="2003">2003</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="if only" data-count="1" data-alpha="if only">
+          <div class="song-info">
+            <div class="song-title"><span>If Only</span></div>
+            <div class="song-years" title="2013">2013</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="joyride" data-count="1" data-alpha="joyride">
+          <div class="song-info">
+            <div class="song-title"><span>Joyride</span></div>
+            <div class="song-years" title="2004">2004</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="just breathe" data-count="1" data-alpha="just breathe">
+          <div class="song-info">
+            <div class="song-title"><span>Just Breathe</span></div>
+            <div class="song-years" title="2023">2023</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="kill the preacher" data-count="1" data-alpha="kill the preacher">
+          <div class="song-info">
+            <div class="song-title"><span>Kill the Preacher</span></div>
+            <div class="song-years" title="2024">2024</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="kit kat jam" data-count="1" data-alpha="kit kat jam">
+          <div class="song-info">
+            <div class="song-title"><span>Kit Kat Jam</span></div>
+            <div class="song-years" title="2010">2010</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="looking for a vein" data-count="1" data-alpha="looking for a vein">
+          <div class="song-info">
+            <div class="song-title"><span>Looking for a Vein</span></div>
+            <div class="song-years" title="2024">2024</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="lover lay down" data-count="1" data-alpha="lover lay down">
+          <div class="song-info">
+            <div class="song-title"><span>Lover Lay Down</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2017 (D&amp;T)">2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="rye whiskey" data-count="1" data-alpha="rye whiskey">
+          <div class="song-info">
+            <div class="song-title"><span>Rye Whiskey</span></div>
+            <div class="song-years" title="2010">2010</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="slip slidin' away" data-count="1" data-alpha="slip slidin' away">
+          <div class="song-info">
+            <div class="song-title"><span>Slip Slidin' Away</span></div>
+            <div class="song-years" title="2014">2014</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="snow outside" data-count="1" data-alpha="snow outside">
+          <div class="song-info">
+            <div class="song-title"><span>Snow Outside</span></div>
+            <div class="song-years" title="2015">2015</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="spoon" data-count="1" data-alpha="spoon">
+          <div class="song-info">
+            <div class="song-title"><span>Spoon</span></div>
+            <div class="song-years" title="2003">2003</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="stand up (for it)" data-count="1" data-alpha="stand up (for it)">
+          <div class="song-info">
+            <div class="song-title"><span>Stand Up (For It)</span></div>
+            <div class="song-years" title="2005">2005</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="stolen away on 55th &amp; 3rd" data-count="1" data-alpha="stolen away on 55th &amp; 3rd">
+          <div class="song-info">
+            <div class="song-title"><span>Stolen Away on 55th &amp; 3rd</span></div>
+            <div class="song-years" title="2014">2014</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="straight shot" data-count="1" data-alpha="straight shot">
+          <div class="song-info">
+            <div class="song-title"><span>Straight Shot</span></div>
+            <div class="song-years" title="2023">2023</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="sugar will" data-count="1" data-alpha="sugar will">
+          <div class="song-info">
+            <div class="song-title"><span>Sugar Will</span></div>
+            <div class="song-years" title="2004">2004</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="sweet" data-count="1" data-alpha="sweet">
+          <div class="song-info">
+            <div class="song-title"><span>Sweet</span></div>
+            <div class="song-years" title="2012">2012</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="take me to tomorrow" data-count="1" data-alpha="take me to tomorrow">
+          <div class="song-info">
+            <div class="song-title"><span>Take Me to Tomorrow</span></div>
+            <div class="song-years" title="2014">2014</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="tempo feliz" data-count="1" data-alpha="tempo feliz">
+          <div class="song-info">
+            <div class="song-title"><span>Tempo Feliz</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2017 (D&amp;T)">2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="that girl is you" data-count="1" data-alpha="that girl is you">
+          <div class="song-info">
+            <div class="song-title"><span>That Girl Is You</span></div>
+            <div class="song-years" title="2019">2019</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="the dreaming tree" data-count="1" data-alpha="the dreaming tree">
+          <div class="song-info">
+            <div class="song-title"><span>The Dreaming Tree</span></div>
+            <div class="song-years" title="2024">2024</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="the last stop" data-count="1" data-alpha="the last stop">
+          <div class="song-info">
+            <div class="song-title"><span>The Last Stop</span></div>
+            <div class="song-years" title="2006">2006</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="the song that jane likes" data-count="1" data-alpha="the song that jane likes">
+          <div class="song-info">
+            <div class="song-title"><span>The Song That Jane Likes</span></div>
+            <div class="song-years" title="2013">2013</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="the space between" data-count="1" data-alpha="the space between">
+          <div class="song-info">
+            <div class="song-title"><span>The Space Between</span></div>
+            <div class="song-years" title="2015">2015</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="the weight" data-count="1" data-alpha="the weight">
+          <div class="song-info">
+            <div class="song-title"><span>The Weight</span></div>
+            <div class="song-years" title="2023">2023</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="time bomb" data-count="1" data-alpha="time bomb">
+          <div class="song-info">
+            <div class="song-title"><span>Time Bomb</span></div>
+            <div class="song-years" title="2009">2009</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="time of the season" data-count="1" data-alpha="time of the season">
+          <div class="song-info">
+            <div class="song-title"><span>Time of the Season</span></div>
+            <div class="song-years" title="2005">2005</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="virginia in the rain" data-count="1" data-alpha="virginia in the rain">
+          <div class="song-info">
+            <div class="song-title"><span>Virginia in the Rain</span></div>
+            <div class="song-years" title="2023">2023</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="walk around the moon" data-count="1" data-alpha="walk around the moon">
+          <div class="song-info">
+            <div class="song-title"><span>Walk Around the Moon</span></div>
+            <div class="song-years" title="2023">2023</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="water into wine" data-count="1" data-alpha="water into wine">
+          <div class="song-info">
+            <div class="song-title"><span>Water Into Wine</span></div>
+            <div class="song-years" title="2013">2013</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="worried man blues" data-count="1" data-alpha="worried man blues">
+          <div class="song-info">
+            <div class="song-title"><span>Worried Man Blues</span><span class="dt-tag" title="Includes Dave &amp; Tim performance">D&amp;T</span></div>
+            <div class="song-years" title="2017 (D&amp;T)">2017 (D&amp;T)</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div class="song-row" data-title="you never know" data-count="1" data-alpha="you never know">
+          <div class="song-info">
+            <div class="song-title"><span>You Never Know</span></div>
+            <div class="song-years" title="2007">2007</div>
+          </div>
+          <span class="song-count">1&times;</span>
+        </div>
+        <div id="song-empty" class="song-empty">No matching songs.</div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const grid = document.getElementById("song-grid");
+        const input = document.getElementById("song-filter");
+        const empty = document.getElementById("song-empty");
+        const buttons = document.querySelectorAll(".sort-btn");
+        if (!grid || !input) return;
+        const rows = Array.from(grid.querySelectorAll(".song-row"));
+
+        const applyFilter = () => {
+          const q = input.value.trim().toLowerCase();
+          let visible = 0;
+          for (const row of rows) {
+            const match = !q || row.dataset.title.includes(q);
+            row.style.display = match ? "" : "none";
+            if (match) visible++;
+          }
+          empty.style.display = visible ? "none" : "block";
+        };
+
+        const applySort = (mode) => {
+          rows.sort((a, b) => {
+            if (mode === "alpha") {
+              return a.dataset.alpha.localeCompare(b.dataset.alpha);
+            }
+            return Number(b.dataset.count) - Number(a.dataset.count) || a.dataset.alpha.localeCompare(b.dataset.alpha);
+          });
+          for (const row of rows) grid.insertBefore(row, empty);
+          for (const btn of buttons) {
+            btn.setAttribute("aria-pressed", String(btn.dataset.sort === mode));
+          }
+        };
+
+        input.addEventListener("input", applyFilter);
+        for (const btn of buttons) {
+          btn.addEventListener("click", () => applySort(btn.dataset.sort));
+        }
+      })();
+    </script>
 
     <footer>
       <span>scottjosephson.com</span>
