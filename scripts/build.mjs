@@ -1416,6 +1416,29 @@ const showsStyles = `
       display: none;
     }
 
+    .song-more-wrap {
+      margin-top: 1.1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .song-more-btn {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+      background: var(--surface);
+      border: 1px solid var(--ring);
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .song-more-btn:hover {
+      background: var(--pill-hover);
+    }
+
     @media (max-width: 640px) {
       .song-grid {
         grid-template-columns: 1fr;
@@ -1589,6 +1612,9 @@ ${venueRowsHtml}
 ${songRowsHtml}
         <div id="song-empty" class="song-empty">No matching songs.</div>
       </div>
+      <div id="song-more-wrap" class="song-more-wrap">
+        <button id="song-more-btn" type="button" class="song-more-btn">Show all ${songStats.length} songs</button>
+      </div>
     </section>
 
     <script>
@@ -1596,19 +1622,38 @@ ${songRowsHtml}
         const grid = document.getElementById("song-grid");
         const input = document.getElementById("song-filter");
         const empty = document.getElementById("song-empty");
+        const moreWrap = document.getElementById("song-more-wrap");
+        const moreBtn = document.getElementById("song-more-btn");
         const buttons = document.querySelectorAll(".sort-btn");
         if (!grid || !input) return;
         const rows = Array.from(grid.querySelectorAll(".song-row"));
+        const INITIAL_LIMIT = 20;
+        let expanded = false;
 
-        const applyFilter = () => {
+        const renderRows = () => {
           const q = input.value.trim().toLowerCase();
-          let visible = 0;
+          const filtering = q.length > 0;
+          let matched = 0;
+
           for (const row of rows) {
-            const match = !q || row.dataset.title.includes(q);
-            row.style.display = match ? "" : "none";
-            if (match) visible++;
+            const match = !filtering || row.dataset.title.includes(q);
+            if (match) {
+              matched++;
+              const show = filtering || expanded || matched <= INITIAL_LIMIT;
+              row.style.display = show ? "" : "none";
+            } else {
+              row.style.display = "none";
+            }
           }
-          empty.style.display = visible ? "none" : "block";
+
+          empty.style.display = matched ? "none" : "block";
+          if (moreWrap && moreBtn) {
+            const needToggle = !filtering && rows.length > INITIAL_LIMIT;
+            moreWrap.style.display = needToggle ? "flex" : "none";
+            moreBtn.textContent = expanded
+              ? "Show top " + INITIAL_LIMIT
+              : "Show all " + rows.length + " songs";
+          }
         };
 
         const applySort = (mode) => {
@@ -1622,12 +1667,22 @@ ${songRowsHtml}
           for (const btn of buttons) {
             btn.setAttribute("aria-pressed", String(btn.dataset.sort === mode));
           }
+          if (mode === "alpha") expanded = true;
+          renderRows();
         };
 
-        input.addEventListener("input", applyFilter);
+        input.addEventListener("input", renderRows);
         for (const btn of buttons) {
           btn.addEventListener("click", () => applySort(btn.dataset.sort));
         }
+        if (moreBtn) {
+          moreBtn.addEventListener("click", () => {
+            expanded = !expanded;
+            renderRows();
+          });
+        }
+
+        renderRows();
       })();
     </script>
 ${otherSectionHtml}`;
