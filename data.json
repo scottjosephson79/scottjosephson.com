@@ -377,6 +377,8 @@
         "opener": "From Good Homes, Trombone Shorty & Orleans Ave.",
         "note": "Rescheduled from Governors Island due to Hurricane Irene",
         "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453056956&tid=115&where=2011",
+        "audioEmbed": "https://archive.org/embed/dmb2011-09-18.pasternak.flac16?playlist=1",
+        "audioUrl": "https://archive.org/details/dmb2011-09-18.pasternak.flac16",
         "canonicalVenue": "Randall's Island Park",
         "songs": [
           "The Stone",
@@ -694,6 +696,8 @@
         "venue": "Madison Square Garden",
         "location": "New York, NY",
         "setlist": "https://dmbalmanac.com/TourShowSet.aspx?id=453092246&tid=8184&where=2024",
+        "audioEmbed": "https://archive.org/embed/DMBNYNY11.22.24?playlist=1",
+        "audioUrl": "https://archive.org/details/DMBNYNY11.22.24",
         "canonicalVenue": "Madison Square Garden",
         "songs": [
           "Old Dirt Hill",
@@ -718,7 +722,6 @@
           "Crush"
         ]
       }
-    ],
-    "other": []
+    ]
   }
 }

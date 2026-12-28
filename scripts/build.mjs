@@ -351,11 +351,11 @@ const renderNav = (active) => {
   const isHome = active === "home";
   const listeningHref = isHome ? "#listening" : "/#listening";
   const readingHref = isHome ? "#reading" : "/#reading";
-  const showsHref = "/shows";
+  const dmbHref = "/dmb";
   return `      <nav aria-label="Sections">
         <a href="${listeningHref}">Listening</a>
         <a href="${readingHref}">Reading</a>
-        <a href="${showsHref}"${active === "shows" ? ' aria-current="page"' : ""}>Shows</a>
+        <a href="${dmbHref}"${active === "dmb" ? ' aria-current="page"' : ""}>DMB</a>
       </nav>`;
 };
 
@@ -662,11 +662,8 @@ const homeHtml = renderPage({
 
 writeFileSync(resolve(root, "index.html"), homeHtml, "utf8");
 
-// ---------- SHOWS PAGE ----------
+// ---------- DMB PAGE ----------
 const dmbShows = [...(data.shows?.dmb || [])].sort((a, b) =>
-  (b.date || "").localeCompare(a.date || "")
-);
-const otherShows = [...(data.shows?.other || [])].sort((a, b) =>
   (b.date || "").localeCompare(a.date || "")
 );
 
@@ -714,43 +711,65 @@ const renderTicketStub = (show, defaultArtist = "Dave Matthews Band") => {
 
   const bannerText = isWarehouse ? `WAREHOUSE FAN ASSOCIATION · ${theme.issuer}` : theme.banner;
 
-  return `        <article class="${classes}" data-venue="${esc(show.canonicalVenue || show.venue)}">
-          ${leftStrip}
-          <div class="ticket-main">
-            <div class="ticket-banner">
-              <span>${esc(bannerText)}</span>
-              ${isWarehouse ? `<span class="wh-badge">WAREHOUSE</span>` : ""}
+  const listenBtn = show.audioEmbed
+    ? `<button type="button" class="tear-link tear-listen" data-embed="${esc(show.audioEmbed)}" aria-expanded="false">Listen <span aria-hidden="true">&#9834;</span></button>`
+    : "";
+
+  const audioDrawer = show.audioEmbed
+    ? `          <div class="audio-drawer" hidden>
+            <div class="audio-drawer-head">
+              <span>Fan-taped audience recording &middot; ${
+                show.audioUrl
+                  ? `<a href="${esc(show.audioUrl)}" target="_blank" rel="noopener noreferrer">Internet Archive &#8599;</a>`
+                  : "Internet Archive"
+              }</span>
+              <button type="button" class="audio-close">Close &times;</button>
             </div>
-            <div class="ticket-content">
-              <div class="ticket-act">${esc(headliner)}</div>
-              <div class="ticket-venue">${esc(show.venue)}</div>
-              <div class="ticket-details">
-                <span>${esc(show.location || "")}</span>
-                ${show.opener ? `<span class="dot">&middot;</span><span>w/ ${esc(show.opener)}</span>` : ""}
+            <div class="audio-frame-slot"></div>
+          </div>`
+    : "";
+
+  return `        <div class="stub-item" data-venue="${esc(show.canonicalVenue || show.venue)}">
+          <article class="${classes}">
+            ${leftStrip}
+            <div class="ticket-main">
+              <div class="ticket-banner">
+                <span>${esc(bannerText)}</span>
+                ${isWarehouse ? `<span class="wh-badge">WAREHOUSE</span>` : ""}
               </div>
-              ${show.note ? `<div class="ticket-note">${esc(show.note)}</div>` : ""}
+              <div class="ticket-content">
+                <div class="ticket-act">${esc(headliner)}</div>
+                <div class="ticket-venue">${esc(show.venue)}</div>
+                <div class="ticket-details">
+                  <span>${esc(show.location || "")}</span>
+                  ${show.opener ? `<span class="dot">&middot;</span><span>w/ ${esc(show.opener)}</span>` : ""}
+                </div>
+                ${show.note ? `<div class="ticket-note">${esc(show.note)}</div>` : ""}
+              </div>
             </div>
-          </div>
-          <div class="ticket-tear">
-            <div class="tear-date">
-              <span class="tear-dow">${esc(dow)}</span>
-              <span class="tear-md">${esc(month)} ${esc(day)}</span>
-              <span class="tear-yr">${esc(year)}</span>
+            <div class="ticket-tear">
+              <div class="tear-date">
+                <span class="tear-dow">${esc(dow)}</span>
+                <span class="tear-md">${esc(month)} ${esc(day)}</span>
+                <span class="tear-yr">${esc(year)}</span>
+              </div>
+              <div class="tear-links">
+                ${
+                  show.setlist
+                    ? `<a class="tear-link" href="${esc(show.setlist)}" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>`
+                    : ""
+                }
+                ${
+                  show.daveAndTimSet?.setlist
+                    ? `<a class="tear-link tear-link-sub" href="${esc(show.daveAndTimSet.setlist)}" target="_blank" rel="noopener noreferrer">Dave &amp; Tim <span aria-hidden="true">&#8599;</span></a>`
+                    : ""
+                }
+                ${listenBtn}
+              </div>
             </div>
-            <div class="tear-links">
-              ${
-                show.setlist
-                  ? `<a class="tear-link" href="${esc(show.setlist)}" target="_blank" rel="noopener noreferrer">Setlist <span aria-hidden="true">&#8599;</span></a>`
-                  : ""
-              }
-              ${
-                show.daveAndTimSet?.setlist
-                  ? `<a class="tear-link tear-link-sub" href="${esc(show.daveAndTimSet.setlist)}" target="_blank" rel="noopener noreferrer">Dave &amp; Tim <span aria-hidden="true">&#8599;</span></a>`
-                  : ""
-              }
-            </div>
-          </div>
-        </article>`;
+          </article>
+${audioDrawer}
+        </div>`;
 };
 
 const showsStyles = `
@@ -758,6 +777,83 @@ const showsStyles = `
       color: var(--muted);
       font-size: 0.92rem;
       margin: -1.25rem 0 2.25rem;
+      line-height: 1.65;
+    }
+
+    .page-intro a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+    }
+
+    .page-intro a:hover {
+      text-decoration-color: var(--fg);
+    }
+
+    .stub-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tear-listen {
+      cursor: pointer;
+    }
+
+    .tear-listen[aria-expanded="true"] {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+    }
+
+    .audio-drawer {
+      margin-top: 0.45rem;
+      padding: 0.7rem 0.85rem 0.8rem;
+      background: var(--card-bg);
+      border-radius: 10px;
+      outline: 1px solid var(--ring);
+      outline-offset: -1px;
+    }
+
+    .audio-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .audio-drawer-head a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .audio-close {
+      border: 0;
+      background: var(--surface);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .audio-close:hover {
+      background: var(--pill-hover);
+    }
+
+    .audio-frame-slot iframe {
+      display: block;
+      width: 100%;
+      height: 240px;
+      border: 0;
+      border-radius: 6px;
+      background: #111;
     }
 
     .stats {
@@ -1649,25 +1745,12 @@ const songRowsHtml = songStats
   })
   .join("\n");
 
-const otherSectionHtml = otherShows.length
-  ? `
-    <section id="other" aria-labelledby="other-heading">
-      <div class="section-head">
-        <h2 id="other-heading">Other Shows <span class="note">&middot; ${otherShows.length}</span></h2>
-      </div>
-      <div class="stubs">
-${otherShows.map((s) => renderTicketStub(s, s.artist || "")).join("\n")}
-      </div>
-    </section>
-`
-  : "";
-
 const dmbFootnoteHtml = data.shows?.dmbFootnote
   ? `      <p class="footnote">* ${esc(data.shows.dmbFootnote)}</p>`
   : "";
 
-const showsBody = `
-    <p class="page-intro">An inexhaustive log of concerts attended, pulled from overflowing ticket books and whatever stuck after tickets went digital.</p>
+const dmbBody = `
+    <p class="page-intro">Every Dave Matthews Band show I&rsquo;ve attended&mdash;pulled from overflowing ticket books and whatever stuck after tickets went digital. Setlists via <a href="https://dmbalmanac.com/" target="_blank" rel="noopener noreferrer">DMB Almanac</a> &middot; 24/7 fan-taped audio via <a href="https://antsmarching.org/radio/" target="_blank" rel="noopener noreferrer">Ants Radio &#8599;</a>.</p>
 
     <section id="dmb" aria-labelledby="dmb-heading">
       <div class="section-head">
@@ -1736,69 +1819,70 @@ ${songRowsHtml}
         const moreWrap = document.getElementById("song-more-wrap");
         const moreBtn = document.getElementById("song-more-btn");
         const buttons = document.querySelectorAll(".sort-btn");
-        if (!grid || !input) return;
-        const rows = Array.from(grid.querySelectorAll(".song-row"));
-        const INITIAL_LIMIT = 20;
-        let expanded = false;
+        if (grid && input) {
+          const rows = Array.from(grid.querySelectorAll(".song-row"));
+          const INITIAL_LIMIT = 20;
+          let expanded = false;
 
-        const renderRows = () => {
-          const q = input.value.trim().toLowerCase();
-          const filtering = q.length > 0;
-          let matched = 0;
+          const renderRows = () => {
+            const q = input.value.trim().toLowerCase();
+            const filtering = q.length > 0;
+            let matched = 0;
 
-          for (const row of rows) {
-            const match = !filtering || row.dataset.title.includes(q);
-            if (match) {
-              matched++;
-              const show = filtering || expanded || matched <= INITIAL_LIMIT;
-              row.style.display = show ? "" : "none";
-            } else {
-              row.style.display = "none";
+            for (const row of rows) {
+              const match = !filtering || row.dataset.title.includes(q);
+              if (match) {
+                matched++;
+                const show = filtering || expanded || matched <= INITIAL_LIMIT;
+                row.style.display = show ? "" : "none";
+              } else {
+                row.style.display = "none";
+              }
             }
-          }
 
-          empty.style.display = matched ? "none" : "block";
-          if (moreWrap && moreBtn) {
-            const needToggle = !filtering && rows.length > INITIAL_LIMIT;
-            moreWrap.style.display = needToggle ? "flex" : "none";
-            moreBtn.textContent = expanded
-              ? "Show top " + INITIAL_LIMIT
-              : "Show all " + rows.length + " songs";
-          }
-        };
-
-        const applySort = (mode) => {
-          rows.sort((a, b) => {
-            if (mode === "alpha") {
-              return a.dataset.alpha.localeCompare(b.dataset.alpha);
+            empty.style.display = matched ? "none" : "block";
+            if (moreWrap && moreBtn) {
+              const needToggle = !filtering && rows.length > INITIAL_LIMIT;
+              moreWrap.style.display = needToggle ? "flex" : "none";
+              moreBtn.textContent = expanded
+                ? "Show top " + INITIAL_LIMIT
+                : "Show all " + rows.length + " songs";
             }
-            return Number(b.dataset.count) - Number(a.dataset.count) || a.dataset.alpha.localeCompare(b.dataset.alpha);
-          });
-          for (const row of rows) grid.insertBefore(row, empty);
-          for (const btn of buttons) {
-            btn.setAttribute("aria-pressed", String(btn.dataset.sort === mode));
-          }
-          if (mode === "alpha") expanded = true;
-          renderRows();
-        };
+          };
 
-        input.addEventListener("input", renderRows);
-        for (const btn of buttons) {
-          btn.addEventListener("click", () => applySort(btn.dataset.sort));
-        }
-        if (moreBtn) {
-          moreBtn.addEventListener("click", () => {
-            expanded = !expanded;
+          const applySort = (mode) => {
+            rows.sort((a, b) => {
+              if (mode === "alpha") {
+                return a.dataset.alpha.localeCompare(b.dataset.alpha);
+              }
+              return Number(b.dataset.count) - Number(a.dataset.count) || a.dataset.alpha.localeCompare(b.dataset.alpha);
+            });
+            for (const row of rows) grid.insertBefore(row, empty);
+            for (const btn of buttons) {
+              btn.setAttribute("aria-pressed", String(btn.dataset.sort === mode));
+            }
+            if (mode === "alpha") expanded = true;
             renderRows();
-          });
-        }
+          };
 
-        renderRows();
+          input.addEventListener("input", renderRows);
+          for (const btn of buttons) {
+            btn.addEventListener("click", () => applySort(btn.dataset.sort));
+          }
+          if (moreBtn) {
+            moreBtn.addEventListener("click", () => {
+              expanded = !expanded;
+              renderRows();
+            });
+          }
+
+          renderRows();
+        }
 
         // Venue tile filter
         const venueButtons = Array.from(document.querySelectorAll(".venue-row[data-venue]"));
         const stubsContainer = document.getElementById("stubs");
-        const stubs = stubsContainer ? Array.from(stubsContainer.querySelectorAll(".ticket[data-venue]")) : [];
+        const stubs = stubsContainer ? Array.from(stubsContainer.querySelectorAll(".stub-item[data-venue]")) : [];
         const filterBar = document.getElementById("venue-filter-bar");
         const filterLabel = document.getElementById("venue-filter-label");
         const clearBtn = document.getElementById("venue-filter-clear");
@@ -1834,22 +1918,67 @@ ${songRowsHtml}
         if (clearBtn) {
           clearBtn.addEventListener("click", () => applyVenueFilter(null, false));
         }
-      })();
-    </script>
-${otherSectionHtml}`;
 
+        // Lazy-loaded Internet Archive audio player drawer
+        for (const item of stubs) {
+          const listenBtn = item.querySelector(".tear-listen");
+          const drawer = item.querySelector(".audio-drawer");
+          const slot = item.querySelector(".audio-frame-slot");
+          const closeBtn = item.querySelector(".audio-close");
+          if (!listenBtn || !drawer || !slot) continue;
+
+          const setOpen = (open) => {
+            listenBtn.setAttribute("aria-expanded", String(open));
+            drawer.hidden = !open;
+            if (open && !slot.firstChild) {
+              const iframe = document.createElement("iframe");
+              iframe.src = listenBtn.dataset.embed;
+              iframe.title = "Internet Archive audio player";
+              iframe.allow = "autoplay";
+              iframe.allowFullscreen = true;
+              slot.appendChild(iframe);
+            } else if (!open) {
+              slot.replaceChildren();
+            }
+          };
+
+          listenBtn.addEventListener("click", () => setOpen(drawer.hidden));
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => setOpen(false));
+          }
+        }
+      })();
+    </script>`;
+
+const dmbDir = resolve(root, "dmb");
+mkdirSync(dmbDir, { recursive: true });
+const dmbHtml = renderPage({
+  title: `DMB · ${data.name}`,
+  description: `${dmbShows.length} Dave Matthews Band shows (${yearSpan}) with setlists, venues, and ${songStats.length} unique songs heard live.`,
+  path: "/dmb",
+  active: "dmb",
+  extraStyles: showsStyles,
+  body: dmbBody,
+});
+writeFileSync(resolve(dmbDir, "index.html"), dmbHtml, "utf8");
+
+// Keep /shows redirecting cleanly to /dmb so old links never 404
 const showsDir = resolve(root, "shows");
 mkdirSync(showsDir, { recursive: true });
-const showsHtml = renderPage({
-  title: `Shows · ${data.name}`,
-  description: `${dmbShows.length} Dave Matthews Band shows (${yearSpan}) with setlists, venues, and ${songStats.length} unique songs heard live.`,
-  path: "/shows",
-  active: "shows",
-  extraStyles: showsStyles,
-  body: showsBody,
-});
-
-writeFileSync(resolve(showsDir, "index.html"), showsHtml, "utf8");
+const showsRedirectHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to DMB Shows…</title>
+  <link rel="canonical" href="https://${esc(data.domain)}/dmb">
+  <meta http-equiv="refresh" content="0; url=/dmb">
+</head>
+<body>
+  <p>Moved to <a href="/dmb">/dmb</a>.</p>
+</body>
+</html>
+`;
+writeFileSync(resolve(showsDir, "index.html"), showsRedirectHtml, "utf8");
 
 // ---------- 404 PAGE ----------
 const notFoundStyles = `
@@ -1907,11 +2036,11 @@ const notFoundHtml = renderPage({
       <p class="nf-msg">Nothing at this address.</p>
       <div class="nf-links">
         <a class="nf-btn" href="/">Back home</a>
-        <a class="nf-btn" href="/shows">View shows</a>
+        <a class="nf-btn" href="/dmb">View DMB shows</a>
       </div>
     </section>
 `,
 });
 
 writeFileSync(resolve(root, "404.html"), notFoundHtml, "utf8");
-console.log(`Built index.html, shows/index.html (${dmbShows.length} DMB ticket stubs), and 404.html`);
+console.log(`Built index.html, dmb/index.html (${dmbShows.length} DMB ticket stubs), shows/index.html (redirect), and 404.html`);
