@@ -132,9 +132,23 @@ if (!ranked.length) {
   process.exit(0);
 }
 
+const dataPath = resolve(root, "data.json");
+const data = JSON.parse(readFileSync(dataPath, "utf8"));
+
+const existingCovers = new Map();
+for (const prev of data.listening?.items || []) {
+  if (!prev.cover) continue;
+  if (prev.url) existingCovers.set(prev.url, prev.cover);
+  existingCovers.set(`${(prev.title || "").toLowerCase()}::${(prev.artist || "").toLowerCase()}`, prev.cover);
+}
+
 const items = [];
 for (const album of ranked) {
+  const cachedCover =
+    (album.url && existingCovers.get(album.url)) ||
+    existingCovers.get(`${album.title.toLowerCase()}::${album.artist.toLowerCase()}`);
   const cover =
+    cachedCover ||
     (await lookupSpotifyCover(album.url)) ||
     (await lookupItunesCover(album.title, album.artist));
   const entry = {
@@ -146,14 +160,18 @@ for (const album of ranked) {
   items.push(entry);
 }
 
-const dataPath = resolve(root, "data.json");
-const data = JSON.parse(readFileSync(dataPath, "utf8"));
-
-data.listening = {
+const nextListening = {
   label: "Listening",
   note: `past ${days} days`,
   items,
 };
+
+if (JSON.stringify(data.listening) === JSON.stringify(nextListening)) {
+  console.log("Listening list unchanged — skipping write.");
+  process.exit(0);
+}
+
+data.listening = nextListening;
 
 data.updated = new Intl.DateTimeFormat("en-US", {
   month: "long",
