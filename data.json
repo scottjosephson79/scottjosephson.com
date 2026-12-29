@@ -14,6 +14,12 @@
         "url": "https://open.spotify.com/album/1hdp8CrkluKzGztHxFW1TC"
       },
       {
+        "title": "1 (Remastered 2015)",
+        "artist": "The Beatles",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02582d56ce20fe0146ffa0e5cf",
+        "url": "https://open.spotify.com/album/7vEJAtP3KgKSpOHVgwm3Eh"
+      },
+      {
         "title": "SOUR",
         "artist": "Olivia Rodrigo",
         "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
@@ -32,6 +38,12 @@
         "url": "https://open.spotify.com/album/1kVipwgtVNAaHM7Py341Ch"
       },
       {
+        "title": "Peter And Gordon",
+        "artist": "Peter And Gordon",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a4aa71fa30e2132133b55943",
+        "url": "https://open.spotify.com/album/2rdqvArKPGWKXU1Q7rxnPh"
+      },
+      {
         "title": "No Need To Argue (30th Anniversary / Super Deluxe Edition)",
         "artist": "The Cranberries",
         "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02065521456fc12b339e89c5bf",
@@ -42,18 +54,6 @@
         "artist": "Conan Gray",
         "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029939165f617ebca847c4ac10",
         "url": "https://open.spotify.com/album/6xg3zSgRcJDnPagx8cmXeA"
-      },
-      {
-        "title": "All Things Must Pass (2014 Remaster)",
-        "artist": "George Harrison",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026c6610322fc60bfb41481273",
-        "url": "https://open.spotify.com/album/7j7lsExGJtBHLgDYzjclwk"
-      },
-      {
-        "title": "GUTS",
-        "artist": "Olivia Rodrigo",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e85259a1cae29a8d91f2093d",
-        "url": "https://open.spotify.com/album/1xJHno7SmdVtZAtXbdbDZp"
       }
     ]
   },
