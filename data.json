@@ -14,6 +14,12 @@
         "url": "https://open.spotify.com/album/1hdp8CrkluKzGztHxFW1TC"
       },
       {
+        "title": "Live Trax Vol. 56: The Molson Amphitheatre",
+        "artist": "Dave Matthews Band",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02092c0068410b28e052cc627b",
+        "url": "https://open.spotify.com/album/1QtrjEpxTfNTRgnpscjtAN"
+      },
+      {
         "title": "1 (Remastered 2015)",
         "artist": "The Beatles",
         "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02582d56ce20fe0146ffa0e5cf",
@@ -38,22 +44,16 @@
         "url": "https://open.spotify.com/album/3WZZF72ihlKPZBS4zSsNHl"
       },
       {
-        "title": "Peter And Gordon",
-        "artist": "Peter And Gordon",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a4aa71fa30e2132133b55943",
-        "url": "https://open.spotify.com/album/2rdqvArKPGWKXU1Q7rxnPh"
+        "title": "Bridge Over Troubled Water",
+        "artist": "Simon & Garfunkel",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028453b853c2cc9c077828eefb",
+        "url": "https://open.spotify.com/album/0JwHz5SSvpYWuuCNbtYZoV"
       },
       {
-        "title": "No Need To Argue (30th Anniversary / Super Deluxe Edition)",
-        "artist": "The Cranberries",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02065521456fc12b339e89c5bf",
-        "url": "https://open.spotify.com/album/5VJ5kSs6Pct7Wh9cPQyJeC"
-      },
-      {
-        "title": "Wishbone",
-        "artist": "Conan Gray",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029939165f617ebca847c4ac10",
-        "url": "https://open.spotify.com/album/6xg3zSgRcJDnPagx8cmXeA"
+        "title": "Bookends",
+        "artist": "Simon & Garfunkel",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e67cbc6061edcdaa6f0cf570",
+        "url": "https://open.spotify.com/album/3bzgbgiytguTDnwzflAZr2"
       }
     ]
   },
