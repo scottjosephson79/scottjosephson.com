@@ -2,7 +2,7 @@
   "name": "Scott Josephson",
   "tagline": "Listening & reading.",
   "domain": "scottjosephson.com",
-  "updated": "December 2026",
+  "updated": "January 2027",
   "listening": {
     "label": "Listening",
     "note": "past 90 days",
@@ -20,16 +20,16 @@
         "url": "https://open.spotify.com/album/1QtrjEpxTfNTRgnpscjtAN"
       },
       {
-        "title": "1 (Remastered 2015)",
-        "artist": "The Beatles",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02582d56ce20fe0146ffa0e5cf",
-        "url": "https://open.spotify.com/album/7vEJAtP3KgKSpOHVgwm3Eh"
-      },
-      {
         "title": "The Age Of Aquarius",
         "artist": "The 5th Dimension",
         "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3",
         "url": "https://open.spotify.com/album/1kVipwgtVNAaHM7Py341Ch"
+      },
+      {
+        "title": "1 (Remastered 2015)",
+        "artist": "The Beatles",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02582d56ce20fe0146ffa0e5cf",
+        "url": "https://open.spotify.com/album/7vEJAtP3KgKSpOHVgwm3Eh"
       },
       {
         "title": "SOUR",
