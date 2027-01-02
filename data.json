@@ -8,10 +8,22 @@
     "note": "past 90 days",
     "items": [
       {
+        "title": "Abba Gold Anniversary Edition",
+        "artist": "ABBA",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025893ae3de02b83786469af35",
+        "url": "https://open.spotify.com/album/00GMnZ71KyvmEnZfqcsFP4"
+      },
+      {
         "title": "Live Trax Vol. 54: Cow Palace",
         "artist": "Dave Matthews Band",
         "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021d4fe8a7bd1b5969db515d97",
         "url": "https://open.spotify.com/album/1hdp8CrkluKzGztHxFW1TC"
+      },
+      {
+        "title": "The Age Of Aquarius",
+        "artist": "The 5th Dimension",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3",
+        "url": "https://open.spotify.com/album/1kVipwgtVNAaHM7Py341Ch"
       },
       {
         "title": "Live Trax Vol. 56: The Molson Amphitheatre",
@@ -20,10 +32,10 @@
         "url": "https://open.spotify.com/album/1QtrjEpxTfNTRgnpscjtAN"
       },
       {
-        "title": "The Age Of Aquarius",
-        "artist": "The 5th Dimension",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ea38fd37178bbcb6d57269f3",
-        "url": "https://open.spotify.com/album/1kVipwgtVNAaHM7Py341Ch"
+        "title": "Mamma Mia! Here We Go Again (Original Motion Picture Soundtrack)",
+        "artist": "Cast of Mamma Mia! The Movie",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ee80489d36ec17c93088f7b8",
+        "url": "https://open.spotify.com/album/14hC5eBiPUxdPa90eCzwrR"
       },
       {
         "title": "1 (Remastered 2015)",
@@ -42,18 +54,6 @@
         "artist": "Olivia Rodrigo",
         "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025cf234eeb7a2edf44bf64a46",
         "url": "https://open.spotify.com/album/3WZZF72ihlKPZBS4zSsNHl"
-      },
-      {
-        "title": "Bridge Over Troubled Water",
-        "artist": "Simon & Garfunkel",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028453b853c2cc9c077828eefb",
-        "url": "https://open.spotify.com/album/0JwHz5SSvpYWuuCNbtYZoV"
-      },
-      {
-        "title": "Bookends",
-        "artist": "Simon & Garfunkel",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e67cbc6061edcdaa6f0cf570",
-        "url": "https://open.spotify.com/album/3bzgbgiytguTDnwzflAZr2"
       }
     ]
   },
